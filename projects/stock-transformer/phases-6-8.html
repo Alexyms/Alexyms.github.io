@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phases 6-8: Causal Rebuild, Null Tests &amp; Fast-Swing Allocator - Alex Moroz-Smietana</title>
+    <meta name="description" content="Phases 6 to 8 of Stock Transformer: 492-stock free-data causal pipeline, Lazy Prices null verdict, cross-sectional ranking loss, XBRL ablation, and Active Swing forensic attribution under CR-04.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../../" class="nav-name">AMS</a>
+            <div class="nav-links">
+                <a href="../../#projects">Projects</a>
+                <a href="../../#research">Research</a>
+                <a href="../../#about">About</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="project-hero">
+        <div class="container">
+            <a href="../stock-transformer.html" class="project-hero-back">&larr; Back to Stock Transformer tracker</a>
+            <div class="status-row">
+                <span class="status-pill"><span class="status-dot"></span>CURRENT SYSTEM &middot; AUDITED BY CR-04 (ZERO LOOK-AHEAD)</span>
+            </div>
+            <h1 class="project-hero-title">Phases 6-8: Causal Rebuild, Null Tests, and the 4-Profile System</h1>
+            <p class="project-hero-summary">Rebuilding from first principles on 100% free public data across 492 equities: testing published SEC-filing hypotheses honestly, fixing Transformer collapse with ranking loss, and forensically unpacking where the 5-day Active Swing edge actually comes from.</p>
+            <div class="project-metrics-bar">
+                <div class="metric">
+                    <span class="metric-value">0.000</span>
+                    <span class="metric-label">5-Source Leak Diff</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">0 / 21</span>
+                    <span class="metric-label">Collapsed TF Folds</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">+418.9%</span>
+                    <span class="metric-label">Active Swing OOS (7y)</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">p = 0.024</span>
+                    <span class="metric-label">Sharpe vs. SPY</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Body -->
+    <main class="project-body">
+        <div class="container">
+
+            <!-- Section 1: Phases 6 & 7 Null Verdict -->
+            <section class="project-section" id="null-verdict">
+                <h2>Phases 6-7: Testing a Published Paper and Accepting a Null Result</h2>
+                <p>After CR-01 invalidated the Phase 5 LLM news backtest, Phases 6 and 7 reset the ground rules: <strong>100% free public data</strong> (<code>yfinance</code> OHLCV and official <code>sec.gov</code> EDGAR filings), SHA-256 manifest-pinned snapshots, next-open execution with 10 bps one-way costs, and a hard pre-2020 firewall so 2020-2026 stayed out of sample.</p>
+                <p>Phase 7 scaled to a stratified 493-ticker S&amp;P 500 + S&amp;P 400 universe (492 priced equities across all 11 GICS sectors) and tested the published "Lazy Prices" hypothesis -- that large year-over-year wording changes in 10-K/10-Q filings predict future stock returns -- under a pre-registered pre-2020 statistical gate (<code>N = 500</code> permutations with Benjamini-Hochberg FDR control).</p>
+                <p><strong>The result was an unambiguous negative:</strong> 0 of 24 pre-2020 cells passed (min <code>q = 0.7026</code>), every MSE-trained Transformer fold collapsed toward zero spread (<code>val_pred_std = 0.017..0.033</code>), and the balanced portfolio was statistically indistinguishable from Equal-Weight, SPY, Price-Only, and Ridge (<code>p &gt;= 0.13</code>). Rather than tuning around the null result, CR-03 recorded it as a clean negative finding and pointed directly to three structural fixes for Phase 8.</p>
+            </section>
+
+            <!-- Section 2: Phase 8 Architectural Fixes -->
+            <section class="project-section" id="phase8-fixes">
+                <h2>Phase 8: Three First-Principles Fixes</h2>
+                <p>Phase 8 addressed every engineering and statistical bottleneck exposed by CR-03:</p>
+                <p><strong>1. Exact Drifted-Weight Parity (CR-03-1):</strong> Active OSQP strategies now propagate daily realized stock returns and lagged <code>^IRX</code> cash accrual between rebalances, matching passive rebalanced benchmarks to machine precision (<code>&lt;= 1.25e-16</code>).</p>
+                <p><strong>2. Cross-Sectional IC / Ranking Loss:</strong> Replacing mean-squared error with a cross-sectional Pearson IC + pairwise margin ranking objective (<code>loss_type="ic_ranking"</code>) eliminated Transformer collapse completely: <strong>0 of 8</strong> pre-2020 dev folds and <strong>0 of 21</strong> OOS folds collapsed (<code>val_pred_std = 0.92..1.13</code>).</p>
+                <p><strong>3. Bandwidth Matching via Two Distinct Tracks:</strong> Quarterly accounting updates move slowly, so trying to trade them weekly mixes mismatched frequencies. Phase 8 split the allocator into a <strong>Core Track</strong> (weekly rebalance, 60-day horizon using point-in-time SEC XBRL CompanyFacts + slow price features, feeding Conservative/Balanced/Growth) and a civilian <strong>Fast-Swing Track</strong> (daily rebalance, 5-day horizon using OHLCV microstructure + FINRA Reg SHO short-sale volume + fresh filing arrival flags, feeding <code>Active Swing</code>), competing head-to-head against Pooled Ridge and HistGradientBoosting.</p>
+            </section>
+
+            <!-- Section 3: Audited OOS Results -->
+            <section class="project-section" id="oos-results">
+                <h2>Audited 2020-2026 Out-of-Sample Results</h2>
+                <p>Evaluated strictly out of sample from <code>2020-01-02</code> to <code>2026-11-30</code> (1,737 return days, post-<code>2026-12-03</code> untouched, 10 bps one-way cost, exact daily weight drift, zero OSQP fallbacks). Both tracks achieved statistically significant OOS cross-sectional IC (Core TF <code>+0.0472, t = 2.23</code>; Fast TF <code>+0.0201, t = 2.06</code>, positive in 7 of 7 calendar years).</p>
+
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Strategy (2020-01 to 2026-11)</th>
+                                <th class="num">Total Ret</th>
+                                <th class="num">Ann Ret</th>
+                                <th class="num">Ann Vol</th>
+                                <th class="num">Sharpe</th>
+                                <th class="num">Max DD</th>
+                                <th class="num">Turnover</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="is-highlight">
+                                <td>Transformer (active_swing, daily)</td>
+                                <td class="num">+418.9%</td>
+                                <td class="num">27.0%</td>
+                                <td class="num">19.1%</td>
+                                <td class="num">1.200</td>
+                                <td class="num">-27.7%</td>
+                                <td class="num">148.4</td>
+                            </tr>
+                            <tr>
+                                <td>Ridge (active_swing, daily)</td>
+                                <td class="num">+272.8%</td>
+                                <td class="num">21.0%</td>
+                                <td class="num">16.7%</td>
+                                <td class="num">1.057</td>
+                                <td class="num">-26.9%</td>
+                                <td class="num">186.4</td>
+                            </tr>
+                            <tr>
+                                <td>HistGBR (active_swing, daily)</td>
+                                <td class="num">+235.1%</td>
+                                <td class="num">19.2%</td>
+                                <td class="num">16.9%</td>
+                                <td class="num">0.960</td>
+                                <td class="num">-22.2%</td>
+                                <td class="num">328.2</td>
+                            </tr>
+                            <tr>
+                                <td>HistGBR (growth, weekly)</td>
+                                <td class="num">+513.0%</td>
+                                <td class="num">30.1%</td>
+                                <td class="num">22.2%</td>
+                                <td class="num">1.173</td>
+                                <td class="num">-32.8%</td>
+                                <td class="num">26.5</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer (growth, weekly)</td>
+                                <td class="num">+425.6%</td>
+                                <td class="num">27.2%</td>
+                                <td class="num">22.8%</td>
+                                <td class="num">1.049</td>
+                                <td class="num">-33.1%</td>
+                                <td class="num">19.4</td>
+                            </tr>
+                            <tr>
+                                <td>Ridge (balanced, biweekly)</td>
+                                <td class="num">+194.5%</td>
+                                <td class="num">17.0%</td>
+                                <td class="num">13.8%</td>
+                                <td class="num">1.004</td>
+                                <td class="num">-19.7%</td>
+                                <td class="num">20.4</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer (balanced, weekly)</td>
+                                <td class="num">+152.1%</td>
+                                <td class="num">14.4%</td>
+                                <td class="num">13.0%</td>
+                                <td class="num">0.880</td>
+                                <td class="num">-22.3%</td>
+                                <td class="num">25.4</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer Price-Only (balanced)</td>
+                                <td class="num">+153.0%</td>
+                                <td class="num">14.4%</td>
+                                <td class="num">13.3%</td>
+                                <td class="num">0.870</td>
+                                <td class="num">-23.2%</td>
+                                <td class="num">28.6</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer (conservative, weekly)</td>
+                                <td class="num">+106.8%</td>
+                                <td class="num">11.1%</td>
+                                <td class="num">8.5%</td>
+                                <td class="num">0.957</td>
+                                <td class="num">-13.5%</td>
+                                <td class="num">28.4</td>
+                            </tr>
+                            <tr>
+                                <td>Rebalanced Equal-Weight (weekly)</td>
+                                <td class="num">+204.4%</td>
+                                <td class="num">17.5%</td>
+                                <td class="num">20.5%</td>
+                                <td class="num">0.754</td>
+                                <td class="num">-37.8%</td>
+                                <td class="num">12.4</td>
+                            </tr>
+                            <tr>
+                                <td>SPY Buy-and-Hold</td>
+                                <td class="num">+149.8%</td>
+                                <td class="num">14.2%</td>
+                                <td class="num">19.2%</td>
+                                <td class="num">0.644</td>
+                                <td class="num">-32.1%</td>
+                                <td class="num">1.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><code>Transformer (active_swing)</code> beat <code>SPY B&amp;H</code> with statistical significance on a paired circular block bootstrap (<code>Delta Sharpe = +0.557, 95% CI [+0.076, +1.035], p = 0.024</code>) while matching SPY's volatility and trimming max drawdown (-27.7% vs. -32.1%). On the slow Core track, however, <strong>XBRL fundamentals added zero lift over Price-Only</strong> (+152.1% vs. +153.0%, <code>p = 0.960</code>, 0/8 individual XBRL ratios significant OOS), and linear/tree models (<code>Ridge</code>, <code>HistGBR</code>) matched or beat the Core Transformer.</p>
+
+                <h3>Recent Single-Year OOS Snapshot: Calendar Year 2025 &amp; 2026 YTD</h3>
+                <p>Each calendar year below was traded by walk-forward models trained strictly on prior years (e.g. 2025 trained strictly on data before <code>2025-01-01</code>, 2026 strictly before <code>2026-01-01</code>):</p>
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Strategy</th>
+                                <th class="num">2025 Return</th>
+                                <th class="num">2025 Sharpe</th>
+                                <th class="num">2025 Max DD</th>
+                                <th class="num">2026 YTD (to Nov 30)</th>
+                                <th class="num">2026 Sharpe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="is-highlight">
+                                <td>Transformer (active_swing)</td>
+                                <td class="num">+22.9%</td>
+                                <td class="num">0.913</td>
+                                <td class="num">-21.9%</td>
+                                <td class="num">+32.5%</td>
+                                <td class="num">1.599</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer (growth)</td>
+                                <td class="num">+19.8%</td>
+                                <td class="num">0.742</td>
+                                <td class="num">-20.6%</td>
+                                <td class="num">+21.0%</td>
+                                <td class="num">1.027</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer (balanced)</td>
+                                <td class="num">+14.0%</td>
+                                <td class="num">0.775</td>
+                                <td class="num">-12.4%</td>
+                                <td class="num">+12.4%</td>
+                                <td class="num">0.872</td>
+                            </tr>
+                            <tr>
+                                <td>Transformer (conservative)</td>
+                                <td class="num">+10.4%</td>
+                                <td class="num">0.775</td>
+                                <td class="num">-7.5%</td>
+                                <td class="num">+7.7%</td>
+                                <td class="num">0.638</td>
+                            </tr>
+                            <tr>
+                                <td>Rebalanced Equal-Weight</td>
+                                <td class="num">+15.6%</td>
+                                <td class="num">0.635</td>
+                                <td class="num">-18.4%</td>
+                                <td class="num">+17.1%</td>
+                                <td class="num">1.173</td>
+                            </tr>
+                            <tr>
+                                <td>SPY Buy-and-Hold</td>
+                                <td class="num">+17.6%</td>
+                                <td class="num">0.707</td>
+                                <td class="num">-19.8%</td>
+                                <td class="num">+8.0%</td>
+                                <td class="num">0.412</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 4: Forensic Attribution (CR-04) -->
+            <section class="project-section" id="forensics">
+                <h2>What Active Swing Is Actually Betting On (CR-04 Forensics)</h2>
+                <p>A real engineering audit does not stop at "the Sharpe is 1.20." Two independent read-only auditors (CR-04) dissected the 21 trained checkpoints, ran 5-source future-corruption probes (0.000 diff across all pre-2020 features), delayed execution by a full extra trading day, and re-solved OSQP at up to 3x higher transaction costs.</p>
+
+                <!-- Inline SVG: Factor Loadings & Friction Durability -->
+                <div class="diagram-box">
+                    <svg viewBox="0 0 820 275" role="img" aria-label="Active Swing cross-sectional feature loadings and friction stress test">
+                        <!-- Left panel: Feature loadings -->
+                        <text x="14" y="20" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-tertiary)">ACTIVE SWING SIGNAL LOADINGS (CORR WITH SCORE)</text>
+                        <!-- Center axis at x = 278 (labels x=14..155, negative bars x=165..278, positive bars x=278..395) -->
+                        <line x1="278" y1="36" x2="278" y2="232" stroke="var(--border)" stroke-width="1.2"/>
+
+                        <g font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">
+                            <!-- +0.54 parkinson_vol_5d -->
+                            <text x="14" y="57">parkinson_vol_5d</text>
+                            <rect x="278" y="45" width="84" height="15" rx="2" fill="#2B7A4B"/>
+                            <text x="368" y="57" fill="var(--text-primary)">+0.54</text>
+
+                            <!-- +0.45 har_vol -->
+                            <text x="14" y="88">har_vol</text>
+                            <rect x="278" y="76" width="70" height="15" rx="2" fill="#2B7A4B" fill-opacity="0.82"/>
+                            <text x="354" y="88" fill="var(--text-primary)">+0.45</text>
+
+                            <!-- -0.42 ret_5d (reversal) -->
+                            <text x="14" y="119">ret_5d (rev)</text>
+                            <rect x="213" y="107" width="65" height="15" rx="2" fill="#B86A58"/>
+                            <text x="207" y="119" text-anchor="end" fill="var(--text-primary)">-0.42</text>
+
+                            <!-- -0.39 short_vol_ratio_5d -->
+                            <text x="14" y="150">short_vol_5d</text>
+                            <rect x="218" y="138" width="60" height="15" rx="2" fill="#B86A58" fill-opacity="0.85"/>
+                            <text x="212" y="150" text-anchor="end" fill="var(--text-primary)">-0.39</text>
+
+                            <!-- -0.28 ret_3d -->
+                            <text x="14" y="181">ret_3d</text>
+                            <rect x="235" y="169" width="43" height="15" rx="2" fill="#B86A58" fill-opacity="0.65"/>
+                            <text x="229" y="181" text-anchor="end" fill="var(--text-primary)">-0.28</text>
+
+                            <!-- +0.15 Mid-Cap tilt -->
+                            <text x="14" y="212">mid_cap (40.6%)</text>
+                            <rect x="278" y="200" width="24" height="15" rx="2" fill="#4E80A8"/>
+                            <text x="308" y="212" fill="var(--text-primary)">+0.15</text>
+                        </g>
+
+                        <!-- Divider -->
+                        <line x1="428" y1="24" x2="428" y2="250" stroke="var(--border-light)" stroke-width="1"/>
+
+                        <!-- Right panel: OSQP Friction & Delay Durability -->
+                        <text x="450" y="20" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-tertiary)">OSQP FRICTION &amp; DELAY DURABILITY (SHARPE)</text>
+                        <g font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">
+                            <!-- 10 bps baseline -->
+                            <text x="450" y="57">10 bps (base)</text>
+                            <rect x="572" y="45" width="166" height="15" rx="2" fill="#2B7A4B"/>
+                            <text x="745" y="57" fill="var(--text-primary)">1.200</text>
+
+                            <!-- 15 bps OSQP re-solve -->
+                            <text x="450" y="88">15 bps re-solve</text>
+                            <rect x="572" y="76" width="169" height="15" rx="2" fill="#2B7A4B"/>
+                            <text x="748" y="88" fill="var(--text-primary)">1.219</text>
+
+                            <!-- 20 bps OSQP re-solve -->
+                            <text x="450" y="119">20 bps re-solve</text>
+                            <rect x="572" y="107" width="174" height="15" rx="2" fill="#2B7A4B"/>
+                            <text x="753" y="119" fill="var(--text-primary)">1.255</text>
+
+                            <!-- 25 bps OSQP re-solve -->
+                            <text x="450" y="150">25 bps re-solve</text>
+                            <rect x="572" y="138" width="173" height="15" rx="2" fill="#2B7A4B"/>
+                            <text x="752" y="150" fill="var(--text-primary)">1.248</text>
+
+                            <!-- 30 bps OSQP re-solve -->
+                            <text x="450" y="181">30 bps re-solve</text>
+                            <rect x="572" y="169" width="157" height="15" rx="2" fill="#C9933B"/>
+                            <text x="736" y="181" fill="var(--text-primary)">1.135</text>
+
+                            <!-- +1 Day execution delay -->
+                            <text x="450" y="212">+1d exec delay</text>
+                            <rect x="572" y="200" width="150" height="15" rx="2" fill="#4E80A8"/>
+                            <text x="729" y="212" fill="var(--text-primary)">1.083</text>
+                        </g>
+                        <text x="450" y="248" font-family="var(--font-display)" font-size="10.5" fill="var(--text-tertiary)">Cost 10 -> 30 bps: OSQP trims turnover 148x -> 16x; Sharpe holds.</text>
+                    </svg>
+                    <p class="figure-caption">CR-04 forensic attribution on 2020-2026 OOS data. Left: Active Swing buys volatile, recently pulled-back mid-caps with low FINRA short volume. Right: the edge survives a full 1-day execution delay and 30 bps friction when OSQP prices the higher cost directly.</p>
+                </div>
+
+                <div class="callout">
+                    <p class="callout-title">Key Limitations Disclosed by CR-04</p>
+                    <p>1. <strong>Survivorship bias:</strong> The free 492-stock universe is drawn from current S&amp;P 500/400 constituents, inflating absolute returns for all universe strategies (including Rebalanced EW). 2. <strong>Scaling sensitivity:</strong> Pre-2020 dev calibration used daily IC scaling (<code>ic_scale = 0.0060</code>); replacing it with monthly IC scaling (<code>0.0022</code>) reduces Active Swing to +185.4% (Sharpe 1.054). 3. <strong>Seed variance &amp; capacity:</strong> Active Swing's three training seeds ranged from +299.4% to +441.1%, and its 40.6% Mid-Cap weight fits retail capital rather than institutional AUM. 4. <strong>Why live tracking matters:</strong> Only post-2026-12-03 paper trading eliminates survivorship and hindsight completely.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: What's Next -->
+            <section class="project-section" id="whats-next">
+                <h2>What Comes Next</h2>
+                <p><strong>Live Post-Cutoff Paper Tracking:</strong> Running all four profiles daily on fresh post-<code>2026-12-03</code> market data via the windowed live tracker (~2 minutes end-to-end with 5-manifest SHA-256 verification) and publishing daily updates directly to the tracker on the hub page.</p>
+                <p><strong>Dynamic Universe &amp; IPO Onboarding:</strong> Replacing the static 492-stock snapshot with periodic index-constituent ingestion and explicit warmup tracking so new listings (like a future SpaceX IPO) enter cleanly once they accumulate required history.</p>
+                <p><strong>Intraday Day-Trader &amp; Market-Access Asymmetry Study:</strong> Building an intraday simulator to hold the exact same signal family constant while comparing civilian open/close execution against simulated millisecond-level direct-feed and options-flow access -- measuring how much market return comes from execution privilege versus modeling skill. Any future LLM analyst will be evaluated strictly live forward on post-cutoff filings rather than historical backtests.</p>
+
+                <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border-light);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+                    <a href="../stock-transformer.html" class="card-link">&larr; Back to live tracker</a>
+                    <a href="phases-1-5.html" class="card-link">Earlier Work: Phases 1-5 &amp; CR-01 Audit &rarr;</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-name">Alex Moroz-Smietana</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/95835795" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+                    <a href="https://github.com/Alexyms" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

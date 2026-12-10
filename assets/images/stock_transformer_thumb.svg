@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Four-profile equity curve preview">
+  <rect width="360" height="220" rx="6" fill="#181917"/>
+  <!-- Subtle grid -->
+  <g stroke="#2C2E2A" stroke-width="1">
+    <line x1="28" y1="42" x2="336" y2="42"/>
+    <line x1="28" y1="84" x2="336" y2="84"/>
+    <line x1="28" y1="126" x2="336" y2="126"/>
+    <line x1="28" y1="168" x2="336" y2="168"/>
+  </g>
+  <!-- SPY dashed benchmark -->
+  <path d="M28,162 C68,158 98,176 130,144 C162,126 196,148 228,128 C264,114 298,108 336,102"
+        fill="none" stroke="#8A8A82" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Conservative -->
+  <path d="M28,162 C70,156 102,162 136,148 C172,140 206,146 240,132 C276,122 308,118 336,114"
+        fill="none" stroke="#6E9EBF" stroke-width="2"/>
+  <!-- Balanced -->
+  <path d="M28,162 C70,152 100,164 134,136 C168,120 202,134 238,112 C274,100 306,96 336,88"
+        fill="none" stroke="#D4A359" stroke-width="2"/>
+  <!-- Growth -->
+  <path d="M28,162 C66,144 96,162 128,118 C162,88 196,112 230,78 C268,62 302,52 336,40"
+        fill="none" stroke="#B87A68" stroke-width="2"/>
+  <!-- Active Swing (hero accent) -->
+  <path d="M28,162 C64,148 94,160 126,120 C160,94 194,106 230,82 C266,64 300,48 336,34"
+        fill="none" stroke="#5AAE72" stroke-width="2.6"/>
+  <circle cx="336" cy="34" r="4" fill="#5AAE72"/>
+  <!-- Minimal editorial labels -->
+  <text x="28" y="24" fill="#A3A39D" font-family="monospace" font-size="10" letter-spacing="1">4 PROFILES / 492 EQUITIES</text>
+  <text x="252" y="24" fill="#5AAE72" font-family="monospace" font-size="10">ACTIVE SWING</text>
+  <g font-family="monospace" font-size="9" fill="#8A8A82">
+    <text x="28" y="196">CORE (WEEKLY, H=60D) + FAST SWING (DAILY, H=5D)</text>
+  </g>
+</svg>

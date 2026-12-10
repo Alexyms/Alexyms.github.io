@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Intel Foundry timeline inflection graphic">
+  <rect width="360" height="220" rx="6" fill="#181917"/>
+  <!-- Timeline axis -->
+  <line x1="36" y1="120" x2="324" y2="120" stroke="#3A3C37" stroke-width="2"/>
+  <!-- Node 1 -->
+  <circle cx="66" cy="120" r="6" fill="#8A8A82"/>
+  <text x="66" y="96" text-anchor="middle" fill="#A3A39D" font-family="monospace" font-size="10">JAN 2026</text>
+  <text x="66" y="146" text-anchor="middle" fill="#EDEDEA" font-family="sans-serif" font-size="11">HBS Diagnosis</text>
+  <text x="66" y="162" text-anchor="middle" fill="#8A8A82" font-family="sans-serif" font-size="9.5">18A + Packaging</text>
+  <!-- Node 2 -->
+  <circle cx="180" cy="120" r="6" fill="#D4A359"/>
+  <text x="180" y="96" text-anchor="middle" fill="#D4A359" font-family="monospace" font-size="10">Q4 CALL</text>
+  <text x="180" y="146" text-anchor="middle" fill="#EDEDEA" font-family="sans-serif" font-size="11">Intel Admission</text>
+  <text x="180" y="162" text-anchor="middle" fill="#8A8A82" font-family="sans-serif" font-size="9.5">AI Strategy Pivot</text>
+  <!-- Node 3 -->
+  <circle cx="294" cy="120" r="8" fill="#5AAE72"/>
+  <circle cx="294" cy="120" r="14" fill="none" stroke="#5AAE72" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="294" y="92" text-anchor="middle" fill="#5AAE72" font-family="monospace" font-size="10">APR 2026</text>
+  <text x="294" y="146" text-anchor="middle" fill="#EDEDEA" font-family="sans-serif" font-size="11">TSMC Signal</text>
+  <text x="294" y="162" text-anchor="middle" fill="#8A8A82" font-family="sans-serif" font-size="9.5">Formidable Rival</text>
+  <!-- Header -->
+  <text x="36" y="34" fill="#A3A39D" font-family="monospace" font-size="10" letter-spacing="1">FOUNDRY SIGNAL VALIDATION</text>
+  <line x1="36" y1="46" x2="148" y2="46" stroke="#5AAE72" stroke-width="2"/>
+</svg>

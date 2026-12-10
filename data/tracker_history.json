@@ -1,0 +1,1144 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-10T00:46:38Z",
+  "inception_date": "2026-12-09",
+  "latest_date": "2026-12-09",
+  "model_provenance": {
+    "code_version": "p6_transformer_v1",
+    "train_end": "2026-01-01",
+    "data_manifest_sha256": "7a4a5af607ed6cb3be993e2c0168b1dea113ea823370141962b3de87ef1ffd8c",
+    "core_train_end": "2026-01-01",
+    "fast_train_end": "2026-01-01"
+  },
+  "profiles": {
+    "conservative": {
+      "policy_summary": {
+        "name": "conservative",
+        "risk_aversion": 2.2,
+        "target_ann_vol": 0.08,
+        "max_cash_floor": 0.8,
+        "max_position_weight": 0.03,
+        "max_sector_weight": 0.15,
+        "max_spy_weight": 0.3,
+        "holding_horizon_days": 20,
+        "transaction_cost": 0.001,
+        "turnover_scale": 1.0,
+        "rebalance_cadence": "weekly",
+        "allowed_tickers": null,
+        "macro_stress_weight": 0.0
+      },
+      "latest_metrics": {
+        "nav": 99962.61,
+        "cum_return": -0.000374,
+        "cash_weight": 0.625986,
+        "realized_vol_ann": 0.0,
+        "max_drawdown": 0.0,
+        "n_positions": 32
+      },
+      "top_holdings": [
+        {
+          "ticker": "MTDR",
+          "gics_sector": "Energy",
+          "weight": 0.030011
+        },
+        {
+          "ticker": "KR",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.029088
+        },
+        {
+          "ticker": "DVA",
+          "gics_sector": "Health Care",
+          "weight": 0.028996
+        },
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.028946
+        },
+        {
+          "ticker": "CBOE",
+          "gics_sector": "Financials",
+          "weight": 0.023569
+        },
+        {
+          "ticker": "VRSK",
+          "gics_sector": "Industrials",
+          "weight": 0.021102
+        },
+        {
+          "ticker": "GKOS",
+          "gics_sector": "Health Care",
+          "weight": 0.02024
+        },
+        {
+          "ticker": "CHTR",
+          "gics_sector": "Communication Services",
+          "weight": 0.018932
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.018911
+        },
+        {
+          "ticker": "SMG",
+          "gics_sector": "Materials",
+          "weight": 0.015378
+        },
+        {
+          "ticker": "COKE",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.01361
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.013512
+        },
+        {
+          "ticker": "TLN",
+          "gics_sector": "Utilities",
+          "weight": 0.013058
+        },
+        {
+          "ticker": "DDOG",
+          "gics_sector": "Information Technology",
+          "weight": 0.011178
+        },
+        {
+          "ticker": "GLW",
+          "gics_sector": "Information Technology",
+          "weight": 0.008814
+        }
+      ],
+      "all_holdings": [
+        {
+          "ticker": "MTDR",
+          "gics_sector": "Energy",
+          "weight": 0.030011
+        },
+        {
+          "ticker": "KR",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.029088
+        },
+        {
+          "ticker": "DVA",
+          "gics_sector": "Health Care",
+          "weight": 0.028996
+        },
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.028946
+        },
+        {
+          "ticker": "CBOE",
+          "gics_sector": "Financials",
+          "weight": 0.023569
+        },
+        {
+          "ticker": "VRSK",
+          "gics_sector": "Industrials",
+          "weight": 0.021102
+        },
+        {
+          "ticker": "GKOS",
+          "gics_sector": "Health Care",
+          "weight": 0.02024
+        },
+        {
+          "ticker": "CHTR",
+          "gics_sector": "Communication Services",
+          "weight": 0.018932
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.018911
+        },
+        {
+          "ticker": "SMG",
+          "gics_sector": "Materials",
+          "weight": 0.015378
+        },
+        {
+          "ticker": "COKE",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.01361
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.013512
+        },
+        {
+          "ticker": "TLN",
+          "gics_sector": "Utilities",
+          "weight": 0.013058
+        },
+        {
+          "ticker": "DDOG",
+          "gics_sector": "Information Technology",
+          "weight": 0.011178
+        },
+        {
+          "ticker": "GLW",
+          "gics_sector": "Information Technology",
+          "weight": 0.008814
+        },
+        {
+          "ticker": "FICO",
+          "gics_sector": "Information Technology",
+          "weight": 0.008505
+        },
+        {
+          "ticker": "HIMS",
+          "gics_sector": "Health Care",
+          "weight": 0.008143
+        },
+        {
+          "ticker": "LYB",
+          "gics_sector": "Materials",
+          "weight": 0.007767
+        },
+        {
+          "ticker": "AKAM",
+          "gics_sector": "Information Technology",
+          "weight": 0.007572
+        },
+        {
+          "ticker": "PANW",
+          "gics_sector": "Information Technology",
+          "weight": 0.006539
+        },
+        {
+          "ticker": "INTC",
+          "gics_sector": "Information Technology",
+          "weight": 0.006086
+        },
+        {
+          "ticker": "ACI",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.005994
+        },
+        {
+          "ticker": "VRT",
+          "gics_sector": "Industrials",
+          "weight": 0.005472
+        },
+        {
+          "ticker": "TTMI",
+          "gics_sector": "Information Technology",
+          "weight": 0.005464
+        },
+        {
+          "ticker": "CL",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.005311
+        },
+        {
+          "ticker": "AMKR",
+          "gics_sector": "Information Technology",
+          "weight": 0.00422
+        },
+        {
+          "ticker": "COHR",
+          "gics_sector": "Information Technology",
+          "weight": 0.002425
+        },
+        {
+          "ticker": "STX",
+          "gics_sector": "Information Technology",
+          "weight": 0.00173
+        },
+        {
+          "ticker": "CVLT",
+          "gics_sector": "Information Technology",
+          "weight": 0.001666
+        },
+        {
+          "ticker": "PBF",
+          "gics_sector": "Energy",
+          "weight": 0.001272
+        },
+        {
+          "ticker": "MUR",
+          "gics_sector": "Energy",
+          "weight": 0.000376
+        },
+        {
+          "ticker": "MUSA",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.000129
+        }
+      ],
+      "sector_weights": {
+        "Communication Services": 0.018932,
+        "Consumer Discretionary": 0.000129,
+        "Consumer Staples": 0.054002,
+        "Energy": 0.03166,
+        "Financials": 0.023569,
+        "Health Care": 0.076289,
+        "Industrials": 0.040086,
+        "Information Technology": 0.093146,
+        "Materials": 0.023144,
+        "Utilities": 0.013058,
+        "SPY": 0.0,
+        "Cash": 0.625986
+      },
+      "equity_curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 99962.61,
+          "cum_return": -0.000374,
+          "cash_weight": 0.625986
+        }
+      ]
+    },
+    "balanced": {
+      "policy_summary": {
+        "name": "balanced",
+        "risk_aversion": 1.5,
+        "target_ann_vol": 0.14,
+        "max_cash_floor": 0.5,
+        "max_position_weight": 0.05,
+        "max_sector_weight": 0.25,
+        "max_spy_weight": 0.4,
+        "holding_horizon_days": 20,
+        "transaction_cost": 0.001,
+        "turnover_scale": 1.0,
+        "rebalance_cadence": "weekly",
+        "allowed_tickers": null,
+        "macro_stress_weight": 0.0
+      },
+      "latest_metrics": {
+        "nav": 99934.54,
+        "cum_return": -0.000655,
+        "cash_weight": 0.34499,
+        "realized_vol_ann": 0.0,
+        "max_drawdown": 0.0,
+        "n_positions": 34
+      },
+      "top_holdings": [
+        {
+          "ticker": "KR",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.050033
+        },
+        {
+          "ticker": "MTDR",
+          "gics_sector": "Energy",
+          "weight": 0.050033
+        },
+        {
+          "ticker": "DVA",
+          "gics_sector": "Health Care",
+          "weight": 0.046466
+        },
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.04387
+        },
+        {
+          "ticker": "CBOE",
+          "gics_sector": "Financials",
+          "weight": 0.042315
+        },
+        {
+          "ticker": "CL",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.037311
+        },
+        {
+          "ticker": "VRSK",
+          "gics_sector": "Industrials",
+          "weight": 0.035796
+        },
+        {
+          "ticker": "GKOS",
+          "gics_sector": "Health Care",
+          "weight": 0.030373
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.029705
+        },
+        {
+          "ticker": "CHTR",
+          "gics_sector": "Communication Services",
+          "weight": 0.02758
+        },
+        {
+          "ticker": "COKE",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.026962
+        },
+        {
+          "ticker": "SMG",
+          "gics_sector": "Materials",
+          "weight": 0.026286
+        },
+        {
+          "ticker": "TLN",
+          "gics_sector": "Utilities",
+          "weight": 0.023836
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.021014
+        },
+        {
+          "ticker": "DDOG",
+          "gics_sector": "Information Technology",
+          "weight": 0.018955
+        }
+      ],
+      "all_holdings": [
+        {
+          "ticker": "KR",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.050033
+        },
+        {
+          "ticker": "MTDR",
+          "gics_sector": "Energy",
+          "weight": 0.050033
+        },
+        {
+          "ticker": "DVA",
+          "gics_sector": "Health Care",
+          "weight": 0.046466
+        },
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.04387
+        },
+        {
+          "ticker": "CBOE",
+          "gics_sector": "Financials",
+          "weight": 0.042315
+        },
+        {
+          "ticker": "CL",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.037311
+        },
+        {
+          "ticker": "VRSK",
+          "gics_sector": "Industrials",
+          "weight": 0.035796
+        },
+        {
+          "ticker": "GKOS",
+          "gics_sector": "Health Care",
+          "weight": 0.030373
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.029705
+        },
+        {
+          "ticker": "CHTR",
+          "gics_sector": "Communication Services",
+          "weight": 0.02758
+        },
+        {
+          "ticker": "COKE",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.026962
+        },
+        {
+          "ticker": "SMG",
+          "gics_sector": "Materials",
+          "weight": 0.026286
+        },
+        {
+          "ticker": "TLN",
+          "gics_sector": "Utilities",
+          "weight": 0.023836
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.021014
+        },
+        {
+          "ticker": "DDOG",
+          "gics_sector": "Information Technology",
+          "weight": 0.018955
+        },
+        {
+          "ticker": "GLW",
+          "gics_sector": "Information Technology",
+          "weight": 0.015076
+        },
+        {
+          "ticker": "HIMS",
+          "gics_sector": "Health Care",
+          "weight": 0.013527
+        },
+        {
+          "ticker": "LYB",
+          "gics_sector": "Materials",
+          "weight": 0.01226
+        },
+        {
+          "ticker": "FICO",
+          "gics_sector": "Information Technology",
+          "weight": 0.01189
+        },
+        {
+          "ticker": "AKAM",
+          "gics_sector": "Information Technology",
+          "weight": 0.010633
+        },
+        {
+          "ticker": "PANW",
+          "gics_sector": "Information Technology",
+          "weight": 0.010373
+        },
+        {
+          "ticker": "ACI",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.009142
+        },
+        {
+          "ticker": "INTC",
+          "gics_sector": "Information Technology",
+          "weight": 0.008994
+        },
+        {
+          "ticker": "VRT",
+          "gics_sector": "Industrials",
+          "weight": 0.008013
+        },
+        {
+          "ticker": "TTMI",
+          "gics_sector": "Information Technology",
+          "weight": 0.007382
+        },
+        {
+          "ticker": "AMKR",
+          "gics_sector": "Information Technology",
+          "weight": 0.007379
+        },
+        {
+          "ticker": "CF",
+          "gics_sector": "Materials",
+          "weight": 0.005815
+        },
+        {
+          "ticker": "MUSA",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.005134
+        },
+        {
+          "ticker": "CVLT",
+          "gics_sector": "Information Technology",
+          "weight": 0.004645
+        },
+        {
+          "ticker": "COHR",
+          "gics_sector": "Information Technology",
+          "weight": 0.004133
+        },
+        {
+          "ticker": "STX",
+          "gics_sector": "Information Technology",
+          "weight": 0.003956
+        },
+        {
+          "ticker": "PBF",
+          "gics_sector": "Energy",
+          "weight": 0.002893
+        },
+        {
+          "ticker": "FANG",
+          "gics_sector": "Energy",
+          "weight": 0.00282
+        },
+        {
+          "ticker": "CHRD",
+          "gics_sector": "Energy",
+          "weight": 0.000411
+        }
+      ],
+      "sector_weights": {
+        "Communication Services": 0.02758,
+        "Consumer Discretionary": 0.005134,
+        "Consumer Staples": 0.123448,
+        "Energy": 0.056157,
+        "Financials": 0.042315,
+        "Health Care": 0.120071,
+        "Industrials": 0.064823,
+        "Information Technology": 0.147286,
+        "Materials": 0.04436,
+        "Utilities": 0.023836,
+        "SPY": 0.0,
+        "Cash": 0.34499
+      },
+      "equity_curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 99934.54,
+          "cum_return": -0.000655,
+          "cash_weight": 0.34499
+        }
+      ]
+    },
+    "growth": {
+      "policy_summary": {
+        "name": "growth",
+        "risk_aversion": 0.6,
+        "target_ann_vol": null,
+        "max_cash_floor": 0.2,
+        "max_position_weight": 0.08,
+        "max_sector_weight": 0.35,
+        "max_spy_weight": 0.5,
+        "holding_horizon_days": 20,
+        "transaction_cost": 0.001,
+        "turnover_scale": 1.0,
+        "rebalance_cadence": "weekly",
+        "allowed_tickers": null,
+        "macro_stress_weight": 0.0
+      },
+      "latest_metrics": {
+        "nav": 99900.1,
+        "cum_return": -0.000999,
+        "cash_weight": 0.0,
+        "realized_vol_ann": 0.0,
+        "max_drawdown": 0.0,
+        "n_positions": 30
+      },
+      "top_holdings": [
+        {
+          "ticker": "MTDR",
+          "gics_sector": "Energy",
+          "weight": 0.079997
+        },
+        {
+          "ticker": "DVA",
+          "gics_sector": "Health Care",
+          "weight": 0.079997
+        },
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.079997
+        },
+        {
+          "ticker": "CHTR",
+          "gics_sector": "Communication Services",
+          "weight": 0.068412
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.063399
+        },
+        {
+          "ticker": "GKOS",
+          "gics_sector": "Health Care",
+          "weight": 0.061521
+        },
+        {
+          "ticker": "KR",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.058494
+        },
+        {
+          "ticker": "VRSK",
+          "gics_sector": "Industrials",
+          "weight": 0.057669
+        },
+        {
+          "ticker": "CBOE",
+          "gics_sector": "Financials",
+          "weight": 0.046676
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.041098
+        },
+        {
+          "ticker": "SMG",
+          "gics_sector": "Materials",
+          "weight": 0.03791
+        },
+        {
+          "ticker": "DDOG",
+          "gics_sector": "Information Technology",
+          "weight": 0.03361
+        },
+        {
+          "ticker": "FICO",
+          "gics_sector": "Information Technology",
+          "weight": 0.032478
+        },
+        {
+          "ticker": "TLN",
+          "gics_sector": "Utilities",
+          "weight": 0.03034
+        },
+        {
+          "ticker": "AKAM",
+          "gics_sector": "Information Technology",
+          "weight": 0.029398
+        }
+      ],
+      "all_holdings": [
+        {
+          "ticker": "MTDR",
+          "gics_sector": "Energy",
+          "weight": 0.079997
+        },
+        {
+          "ticker": "DVA",
+          "gics_sector": "Health Care",
+          "weight": 0.079997
+        },
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.079997
+        },
+        {
+          "ticker": "CHTR",
+          "gics_sector": "Communication Services",
+          "weight": 0.068412
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.063399
+        },
+        {
+          "ticker": "GKOS",
+          "gics_sector": "Health Care",
+          "weight": 0.061521
+        },
+        {
+          "ticker": "KR",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.058494
+        },
+        {
+          "ticker": "VRSK",
+          "gics_sector": "Industrials",
+          "weight": 0.057669
+        },
+        {
+          "ticker": "CBOE",
+          "gics_sector": "Financials",
+          "weight": 0.046676
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.041098
+        },
+        {
+          "ticker": "SMG",
+          "gics_sector": "Materials",
+          "weight": 0.03791
+        },
+        {
+          "ticker": "DDOG",
+          "gics_sector": "Information Technology",
+          "weight": 0.03361
+        },
+        {
+          "ticker": "FICO",
+          "gics_sector": "Information Technology",
+          "weight": 0.032478
+        },
+        {
+          "ticker": "TLN",
+          "gics_sector": "Utilities",
+          "weight": 0.03034
+        },
+        {
+          "ticker": "AKAM",
+          "gics_sector": "Information Technology",
+          "weight": 0.029398
+        },
+        {
+          "ticker": "HIMS",
+          "gics_sector": "Health Care",
+          "weight": 0.026422
+        },
+        {
+          "ticker": "PANW",
+          "gics_sector": "Information Technology",
+          "weight": 0.024054
+        },
+        {
+          "ticker": "INTC",
+          "gics_sector": "Information Technology",
+          "weight": 0.021706
+        },
+        {
+          "ticker": "TTMI",
+          "gics_sector": "Information Technology",
+          "weight": 0.021515
+        },
+        {
+          "ticker": "ACI",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.021273
+        },
+        {
+          "ticker": "GLW",
+          "gics_sector": "Information Technology",
+          "weight": 0.020737
+        },
+        {
+          "ticker": "VRT",
+          "gics_sector": "Industrials",
+          "weight": 0.018792
+        },
+        {
+          "ticker": "AMKR",
+          "gics_sector": "Information Technology",
+          "weight": 0.012044
+        },
+        {
+          "ticker": "LYB",
+          "gics_sector": "Materials",
+          "weight": 0.010892
+        },
+        {
+          "ticker": "COHR",
+          "gics_sector": "Information Technology",
+          "weight": 0.010261
+        },
+        {
+          "ticker": "COKE",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.006595
+        },
+        {
+          "ticker": "MUR",
+          "gics_sector": "Energy",
+          "weight": 0.002938
+        },
+        {
+          "ticker": "STX",
+          "gics_sector": "Information Technology",
+          "weight": 0.001118
+        },
+        {
+          "ticker": "CVLT",
+          "gics_sector": "Information Technology",
+          "weight": 0.000639
+        },
+        {
+          "ticker": "MUSA",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 1.7e-05
+        }
+      ],
+      "sector_weights": {
+        "Communication Services": 0.068412,
+        "Consumer Discretionary": 1.7e-05,
+        "Consumer Staples": 0.086362,
+        "Energy": 0.082935,
+        "Financials": 0.046676,
+        "Health Care": 0.231339,
+        "Industrials": 0.117559,
+        "Information Technology": 0.287558,
+        "Materials": 0.048802,
+        "Utilities": 0.03034,
+        "SPY": 0.0,
+        "Cash": 0.0
+      },
+      "equity_curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 99900.1,
+          "cum_return": -0.000999,
+          "cash_weight": 0.0
+        }
+      ]
+    },
+    "active_swing": {
+      "policy_summary": {
+        "name": "active_swing",
+        "risk_aversion": 1.2,
+        "target_ann_vol": 0.16,
+        "max_cash_floor": 0.6,
+        "max_position_weight": 0.05,
+        "max_sector_weight": 0.25,
+        "max_spy_weight": 0.3,
+        "holding_horizon_days": 5,
+        "transaction_cost": 0.001,
+        "turnover_scale": 1.0,
+        "rebalance_cadence": "daily",
+        "allowed_tickers": null,
+        "macro_stress_weight": 0.0
+      },
+      "latest_metrics": {
+        "nav": 99925.17,
+        "cum_return": -0.000748,
+        "cash_weight": 0.251128,
+        "realized_vol_ann": 0.0,
+        "max_drawdown": 0.0,
+        "n_positions": 26
+      },
+      "top_holdings": [
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.050038
+        },
+        {
+          "ticker": "LYB",
+          "gics_sector": "Materials",
+          "weight": 0.050038
+        },
+        {
+          "ticker": "FICO",
+          "gics_sector": "Information Technology",
+          "weight": 0.050038
+        },
+        {
+          "ticker": "HRL",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.050037
+        },
+        {
+          "ticker": "DKS",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.050037
+        },
+        {
+          "ticker": "STX",
+          "gics_sector": "Information Technology",
+          "weight": 0.04906
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.04567
+        },
+        {
+          "ticker": "XRAY",
+          "gics_sector": "Health Care",
+          "weight": 0.03949
+        },
+        {
+          "ticker": "TTMI",
+          "gics_sector": "Information Technology",
+          "weight": 0.037489
+        },
+        {
+          "ticker": "APP",
+          "gics_sector": "Communication Services",
+          "weight": 0.036934
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.034953
+        },
+        {
+          "ticker": "CTVA",
+          "gics_sector": "Materials",
+          "weight": 0.033859
+        },
+        {
+          "ticker": "TSCO",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.032805
+        },
+        {
+          "ticker": "CHRD",
+          "gics_sector": "Energy",
+          "weight": 0.026961
+        },
+        {
+          "ticker": "PBF",
+          "gics_sector": "Energy",
+          "weight": 0.026596
+        }
+      ],
+      "all_holdings": [
+        {
+          "ticker": "NOW",
+          "gics_sector": "Information Technology",
+          "weight": 0.050038
+        },
+        {
+          "ticker": "LYB",
+          "gics_sector": "Materials",
+          "weight": 0.050038
+        },
+        {
+          "ticker": "FICO",
+          "gics_sector": "Information Technology",
+          "weight": 0.050038
+        },
+        {
+          "ticker": "HRL",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.050037
+        },
+        {
+          "ticker": "DKS",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.050037
+        },
+        {
+          "ticker": "STX",
+          "gics_sector": "Information Technology",
+          "weight": 0.04906
+        },
+        {
+          "ticker": "MRNA",
+          "gics_sector": "Health Care",
+          "weight": 0.04567
+        },
+        {
+          "ticker": "XRAY",
+          "gics_sector": "Health Care",
+          "weight": 0.03949
+        },
+        {
+          "ticker": "TTMI",
+          "gics_sector": "Information Technology",
+          "weight": 0.037489
+        },
+        {
+          "ticker": "APP",
+          "gics_sector": "Communication Services",
+          "weight": 0.036934
+        },
+        {
+          "ticker": "DY",
+          "gics_sector": "Industrials",
+          "weight": 0.034953
+        },
+        {
+          "ticker": "CTVA",
+          "gics_sector": "Materials",
+          "weight": 0.033859
+        },
+        {
+          "ticker": "TSCO",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.032805
+        },
+        {
+          "ticker": "CHRD",
+          "gics_sector": "Energy",
+          "weight": 0.026961
+        },
+        {
+          "ticker": "PBF",
+          "gics_sector": "Energy",
+          "weight": 0.026596
+        },
+        {
+          "ticker": "CNC",
+          "gics_sector": "Health Care",
+          "weight": 0.022497
+        },
+        {
+          "ticker": "M",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.021606
+        },
+        {
+          "ticker": "IP",
+          "gics_sector": "Materials",
+          "weight": 0.021254
+        },
+        {
+          "ticker": "ARE",
+          "gics_sector": "Real Estate",
+          "weight": 0.013313
+        },
+        {
+          "ticker": "SITM",
+          "gics_sector": "Information Technology",
+          "weight": 0.01315
+        },
+        {
+          "ticker": "CELH",
+          "gics_sector": "Consumer Staples",
+          "weight": 0.011149
+        },
+        {
+          "ticker": "MUR",
+          "gics_sector": "Energy",
+          "weight": 0.009645
+        },
+        {
+          "ticker": "GAP",
+          "gics_sector": "Consumer Discretionary",
+          "weight": 0.009345
+        },
+        {
+          "ticker": "COHR",
+          "gics_sector": "Information Technology",
+          "weight": 0.004876
+        },
+        {
+          "ticker": "DOCN",
+          "gics_sector": "Information Technology",
+          "weight": 0.004154
+        },
+        {
+          "ticker": "NVDA",
+          "gics_sector": "Information Technology",
+          "weight": 0.003876
+        }
+      ],
+      "sector_weights": {
+        "Communication Services": 0.036934,
+        "Consumer Discretionary": 0.113794,
+        "Consumer Staples": 0.061187,
+        "Energy": 0.063203,
+        "Health Care": 0.107658,
+        "Industrials": 0.034953,
+        "Information Technology": 0.212681,
+        "Materials": 0.10515,
+        "Real Estate": 0.013313,
+        "SPY": 0.0,
+        "Cash": 0.251128
+      },
+      "equity_curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 99925.17,
+          "cum_return": -0.000748,
+          "cash_weight": 0.251128
+        }
+      ]
+    }
+  },
+  "benchmarks": {
+    "SPY": [
+      {
+        "date": "2026-12-09",
+        "value": 1.0,
+        "cum_return": 0.0
+      }
+    ],
+    "Rebalanced_EW": [
+      {
+        "date": "2026-12-09",
+        "value": 1.0,
+        "cum_return": 0.0
+      }
+    ]
+  }
+}

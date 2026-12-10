@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stock Transformer Portfolio System - Alex Moroz-Smietana</title>
-    <meta name="description" content="Multi-model transformer ensemble with LLM sentiment analysis and OSQP portfolio optimization. Full MBSE documentation with INCOSE traceability.">
+    <title>Stock Transformer: Live 4-Profile Allocator - Alex Moroz-Smietana</title>
+    <meta name="description" content="Causal 492-stock PyTorch Transformer and OSQP portfolio allocator tracking four paper-traded risk profiles side by side on 100% free public market data.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -44,136 +44,235 @@
     </nav>
 
     <!-- Project Hero -->
-    <header class="project-hero">
+    <header class="project-hero project-hero--compact">
         <div class="container">
-            <a href="../#projects" class="project-hero-back">← Back to projects</a>
-            <h1 class="project-hero-title">AI Stock Transformer Portfolio System</h1>
-            <p class="project-hero-summary">A multi-model transformer ensemble with LLM-based sentiment analysis and quadratic portfolio optimization, documented end-to-end using INCOSE systems engineering methods.</p>
-            <div class="project-metrics-bar">
-                <div class="metric">
-                    <span class="metric-value">+29.6%</span>
-                    <span class="metric-label">12-Month Return</span>
-                </div>
-                <div class="metric">
-                    <span class="metric-value">1.36</span>
-                    <span class="metric-label">Sharpe Ratio</span>
-                </div>
-                <div class="metric">
-                    <span class="metric-value">-12.2%</span>
-                    <span class="metric-label">Max Drawdown</span>
-                </div>
-                <div class="metric">
-                    <span class="metric-value">31</span>
-                    <span class="metric-label">Tickers · 10 Sectors</span>
-                </div>
-                <div class="metric">
-                    <span class="metric-value">110</span>
-                    <span class="metric-label">Requirements Traced</span>
-                </div>
+            <a href="../#projects" class="project-hero-back">&larr; Back to projects</a>
+            <div class="status-row">
+                <span class="status-pill" id="tracker-mode-pill"><span class="status-dot"></span>LOADING FEED...</span>
+                <span class="status-pill">PAPER-TRADED RESEARCH &middot; NOT INVESTMENT ADVICE</span>
             </div>
+            <h1 class="project-hero-title">Stock Transformer Portfolio System</h1>
+            <p class="project-hero-summary">A personal research project applying systems engineering discipline, custom PyTorch Transformers, and convex portfolio optimization across 492 S&amp;P 500 + S&amp;P 400 stocks using 100% free public data. Four paper-traded risk profiles run side by side below, followed by how the picker works and the full development arc -- including the audits that invalidated my earlier backtests.</p>
         </div>
     </header>
 
-    <!-- Project Body -->
-    <main class="project-body">
+    <!-- Wide Hub Body -->
+    <main class="project-body hub-wide">
         <div class="container">
 
-            <!-- Section: The Problem -->
-            <section class="project-section" id="problem">
-                <h2>The Problem</h2>
-                <p>Most approaches to stock prediction treat it as a pattern recognition problem: feed historical price data into a model, find the signal. Five development phases revealed why this framing fails in practice.</p>
-                <p>The model trains on historical data where the dominant regime was a multi-year bull market (2021–2024). Features derived from Open, High, Low, Close, and Volume (OHLCV) data like momentum indicators, moving averages, Bollinger bands, and volatility learn that "up" is the statistically dominant outcome and collapse to predicting it every single day. When you try to correct for that, the model rails to the opposite extreme and sits in cash or sells everything. It's not learning market dynamics. It's memorizing regime-specific statistics and hitting the nearest boundary.</p>
-                <p>The only reliable predictive edge comes from external information. Large Language Model (LLM) scored news sentiment captures events the market is still processing: tariff announcements, earnings surprises, regulatory decisions. This signal generalizes across regimes because it measures something the price history doesn't contain yet. This isn't a minor improvement. It's the difference between a system that works and one that doesn't. The architecture, optimization, and documentation that follow all stem from this finding.</p>
-            </section>
+            <!-- 1. Front-and-Center Interactive Tracker -->
+            <section class="project-section" id="tracker">
+                <div class="tracker-shell" id="stock-tracker-root" data-feed-url="../data/tracker_history.json">
+                    <div class="tracker-header">
+                        <div class="tracker-title-block">
+                            <h2>Portfolio Tracker</h2>
+                            <p class="tracker-subtitle" id="tracker-subtitle">Loading four-profile trajectories and holdings...</p>
+                        </div>
+                        <div class="tracker-controls">
+                            <div class="btn-group" role="group" aria-label="Timeframe window">
+                                <button type="button" class="tracker-btn" data-range="1M">1M</button>
+                                <button type="button" class="tracker-btn" data-range="1Q">1Q</button>
+                                <button type="button" class="tracker-btn" data-range="YTD">YTD</button>
+                                <button type="button" class="tracker-btn" data-range="1Y">1Y</button>
+                                <button type="button" class="tracker-btn is-active" data-range="ALL">ALL</button>
+                            </div>
+                            <div class="btn-group" role="group" aria-label="Chart metric">
+                                <button type="button" class="tracker-btn is-active" data-metric="return">Return %</button>
+                                <button type="button" class="tracker-btn" data-metric="drawdown">Drawdown %</button>
+                            </div>
+                        </div>
+                    </div>
 
-            <!-- Section: System Architecture -->
-            <section class="project-section" id="architecture">
-                <h2>System Architecture</h2>
-                <p>The system decomposes into three layers, each solving a distinct problem at a different scale.</p>
-                <h3>Layer 1: Signal Generation</h3>
-                <p>Runs independently per ticker. For each of 31 tickers, a three-strategy ensemble generates daily position signals: a moving average crossover for trend following, Bollinger band reversion for mean reversion, and a trained transformer specialist (~26K parameters) consuming LLM-scored sentiment features. A Sortino-weighted rolling allocator dynamically weights these strategies based on recent risk-adjusted performance. Strategies that degenerate get zero weight automatically through the Sortino floor and circuit breaker mechanism.</p>
-                <h3>Layer 2: Signal Selection</h3>
-                <p>Operates across all tickers simultaneously. An Operator Splitting Quadratic Program (OSQP) optimizer allocates capital across 31 active tickers plus SPY (the S&amp;P 500 ETF used as a benchmark) and Cash (risk-free), maximizing expected excess return over SPY minus a risk penalty minus turnover cost. Sector caps (25% per sector across 10 sectors), SPY cap (50%), and full-allocation constraints are all linear inequalities, keeping the problem strictly convex with no post-hoc approximations.</p>
-                <h3>Layer 3: Portfolio Simulation</h3>
-                <p>Applies the optimizer's daily weights to realized returns, charges two layers of transaction costs (per-ticker trading costs in Layer 1, portfolio rebalancing costs in Layer 3, no double-counting), and computes performance metrics against multiple baselines.</p>
-                <p>The key architectural decision is the separation between signal generation and signal selection. Individual ticker models don't need to be individually profitable. The optimizer's job is to identify which signals to trust on which days and allocate capital accordingly. This is where portfolio value comes from: not better predictions per ticker, but better capital allocation across the full universe.</p>
-                <div class="figure">
-                    <img src="../assets/images/system_architecture_bdd.png" alt="SysML v2 Block Definition Diagram showing three-layer system architecture with nested composition and strategy generalization hierarchy">
-                    <p class="figure-caption">System Architecture Block Definition Diagram showing three-layer decomposition with strategy generalization hierarchy. Built in Cameo Systems Modeler using SysML v2 (Systems Modeling Language).</p>
+                    <!-- 4 Clickable Profile Cards -->
+                    <div class="profile-grid" id="profile-cards-grid"></div>
+
+                    <!-- Legend & Date Span -->
+                    <div class="chart-toolbar">
+                        <div class="legend-pills" id="chart-legend"></div>
+                        <div class="chart-date-range" id="chart-date-range"></div>
+                    </div>
+
+                    <!-- Interactive SVG Chart -->
+                    <div class="chart-wrap">
+                        <div id="tracker-chart-svg-wrap"></div>
+                        <div class="chart-tooltip" id="tracker-tooltip"></div>
+                    </div>
+
+                    <!-- Synced 2-Column Inspector: Holdings + Sectors -->
+                    <div class="inspector-grid">
+                        <div class="inspector-panel">
+                            <div class="inspector-head">
+                                <h3 id="inspector-holdings-title">Current Holdings</h3>
+                                <button type="button" class="tracker-btn" id="holdings-toggle-btn" style="display:none;border:1px solid var(--border);"></button>
+                            </div>
+                            <div class="holdings-list" id="inspector-holdings-list"></div>
+                        </div>
+                        <div class="inspector-panel">
+                            <div class="inspector-head">
+                                <h3 id="inspector-sector-title">Sector Allocation</h3>
+                            </div>
+                            <div class="sector-list" id="inspector-sector-list"></div>
+                            <div class="provenance-strip" id="inspector-provenance"></div>
+                        </div>
+                    </div>
+
+                    <p class="tracker-footnote">
+                        <strong>Methodology &amp; Cost Disclosure (CR-04):</strong> Every trade deducts a realistic 10 bps (0.10%) one-way transaction cost (20 bps round-trip) directly from cash and NAV, with next-open execution and daily drifted weights. In live forward mode, paper portfolios deduct Day-1 entry cost while SPY and weekly Rebalanced Equal-Weight anchor at 1.000, and Active Swing runs with pre-2020 calibrated SPY volatility targeting only (macro overlay weight = 0.0).
+                    </p>
                 </div>
             </section>
 
-            <!-- Section: Key Technical Decisions -->
-            <section class="project-section" id="decisions">
-                <h2>Key Technical Decisions</h2>
+            <!-- 2. How the Picker Works -->
+            <section class="project-section" id="how-it-works">
+                <h2>How the Picker Works</h2>
+                <p>Instead of training one monolithic model per stock, the system uses a Modular Open Systems Architecture (MOSA) that cleanly separates <strong>data ingestion</strong>, <strong>cross-sectional signal ranking</strong>, and <strong>risk-constrained portfolio construction</strong>. Every feature crosses a hard pre-market temporal firewall (strictly before 08:00 ET on trade day <code>t</code>) verified by automated 5-source future-corruption probes.</p>
 
-                <h3>Temporal Enforcement: From Bug to Architectural Constraint</h3>
-                <p>During the 31-ticker expansion, the system reported +119.6% return with a 5.50 Sharpe ratio. Numbers that were immediately suspicious. Investigation revealed look-ahead bias in two locations: the portfolio optimizer's rolling covariance window used inclusive indexing (<code>.loc[:date]</code>), letting the optimizer see today's realized return when computing today's allocation, and all three strategy classes used <code>data.index &lt;= date</code>, letting signals incorporate today's close price.</p>
-                <p>The fix changed two characters: <code>&lt;=</code> to <code>&lt;</code>. Returns dropped 90 percentage points, from +119.6% to +29.6%. The same bugs existed in Phase 4 but were invisible at 6-ticker scale where +18% return looked plausible. At 31 tickers, the optimizer had enough candidates to cherry-pick from that the bias amplified dramatically.</p>
-                <div class="callout">
-                    <p class="callout-title">Architectural Decision</p>
-                    <p>Rather than treat this as a one-time bug fix, it became a formal cross-cutting architectural constraint (REQ-RC-001.1): temporal enforcement must be structural, embedded in data access patterns, not procedural. Six architecture blocks carry satisfy dependencies to this single requirement. The constraint was designed so that a new component physically cannot access future data if it follows the established interface pattern.</p>
+                <!-- Visual A: Inline Theme-Aware Dual-Track Pipeline SVG -->
+                <div class="diagram-box">
+                    <svg viewBox="0 0 920 310" role="img" aria-label="Dual-track causal pipeline diagram from five free data feeds through temporal firewall, ranking transformers, and OSQP optimizer">
+                        <!-- Column headers -->
+                        <g font-family="var(--font-mono)" font-size="10" fill="var(--text-tertiary)" letter-spacing="0.8">
+                            <text x="16" y="20">1. FREE PUBLIC FEEDS</text>
+                            <text x="230" y="20">FIREWALL</text>
+                            <text x="310" y="20">2. DUAL-TRACK SIGNAL MODELS</text>
+                            <text x="615" y="20">3. OSQP ALLOCATOR</text>
+                            <text x="795" y="20">4. EXECUTION</text>
+                        </g>
+
+                        <!-- Left column: 5 data feeds -->
+                        <g font-family="var(--font-display)" font-size="12" fill="var(--text-primary)">
+                            <rect x="16" y="36" width="184" height="42" rx="5" fill="var(--bg-secondary)" stroke="var(--border)"/>
+                            <text x="28" y="54" font-weight="600">yfinance OHLCV</text>
+                            <text x="28" y="69" font-size="10" fill="var(--text-secondary)">492 stocks + SPY + ^IRX</text>
+
+                            <rect x="16" y="88" width="184" height="42" rx="5" fill="var(--bg-secondary)" stroke="var(--border)"/>
+                            <text x="28" y="106" font-weight="600">SEC XBRL CompanyFacts</text>
+                            <text x="28" y="121" font-size="10" fill="var(--text-secondary)">8 point-in-time ratios</text>
+
+                            <rect x="16" y="140" width="184" height="42" rx="5" fill="var(--bg-secondary)" stroke="var(--border)"/>
+                            <text x="28" y="158" font-weight="600">FINRA Reg SHO</text>
+                            <text x="28" y="173" font-size="10" fill="var(--text-secondary)">Daily short-sale volume</text>
+
+                            <rect x="16" y="192" width="184" height="42" rx="5" fill="var(--bg-secondary)" stroke="var(--border)"/>
+                            <text x="28" y="210" font-weight="600">SEC EDGAR Filings</text>
+                            <text x="28" y="225" font-size="10" fill="var(--text-secondary)">Fresh 10-K/10-Q/8-K flags</text>
+
+                            <rect x="16" y="244" width="184" height="42" rx="5" fill="var(--bg-secondary)" stroke="var(--border)"/>
+                            <text x="28" y="262" font-weight="600">FRED + VIX / HYG</text>
+                            <text x="28" y="277" font-size="10" fill="var(--text-secondary)">Macro vol &amp; credit stress</text>
+                        </g>
+
+                        <!-- Hard Temporal Firewall Bar -->
+                        <rect x="228" y="34" width="52" height="254" rx="5" fill="var(--accent-muted)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3"/>
+                        <text x="254" y="162" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--accent)" transform="rotate(-90 254 162)">STRICTLY &lt; t 08:00 ET (0.000 LEAK)</text>
+
+                        <!-- Arrows into firewall -->
+                        <g stroke="var(--border)" stroke-width="1.5">
+                            <line x1="200" y1="57" x2="228" y2="57"/>
+                            <line x1="200" y1="109" x2="228" y2="109"/>
+                            <line x1="200" y1="161" x2="228" y2="161"/>
+                            <line x1="200" y1="213" x2="228" y2="213"/>
+                            <line x1="200" y1="265" x2="228" y2="265"/>
+                        </g>
+
+                        <!-- Middle column: Two parallel tracks -->
+                        <rect x="310" y="38" width="268" height="106" rx="6" fill="var(--bg-primary)" stroke="var(--border)" stroke-width="1.5"/>
+                        <text x="324" y="60" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--text-primary)">Core Track (Weekly, H = 60d)</text>
+                        <text x="324" y="79" font-family="var(--font-display)" font-size="11" fill="var(--text-secondary)">16 features: XBRL ratios + slow price/vol</text>
+                        <text x="324" y="97" font-family="var(--font-mono)" font-size="10" fill="var(--accent)">IC-Ranking Transformer (seq=8, step=21d)</text>
+                        <text x="324" y="124" font-family="var(--font-mono)" font-size="10" fill="var(--text-tertiary)">Feeds: Conservative / Balanced / Growth</text>
+
+                        <rect x="310" y="164" width="268" height="106" rx="6" fill="var(--bg-primary)" stroke="var(--accent)" stroke-width="1.8"/>
+                        <text x="324" y="186" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--text-primary)">Fast-Swing Track (Daily, H = 5d)</text>
+                        <text x="324" y="205" font-family="var(--font-display)" font-size="11" fill="var(--text-secondary)">11 features: reversal, vol, FINRA short, filings</text>
+                        <text x="324" y="223" font-family="var(--font-mono)" font-size="10" fill="var(--accent)">IC-Ranking Transformer (seq=5, step=1d)</text>
+                        <text x="324" y="250" font-family="var(--font-mono)" font-size="10" fill="var(--text-tertiary)">Feeds: Active Swing (Civilian Fast Track)</text>
+
+                        <!-- Connectors from firewall to tracks -->
+                        <g stroke="var(--accent)" stroke-width="1.5" fill="none">
+                            <path d="M280,91 L310,91"/>
+                            <path d="M280,217 L310,217"/>
+                        </g>
+
+                        <!-- OSQP Optimizer Box -->
+                        <rect x="612" y="62" width="154" height="186" rx="6" fill="var(--bg-secondary)" stroke="var(--border)" stroke-width="1.5"/>
+                        <text x="626" y="88" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--text-primary)">OSQP Convex QP</text>
+                        <text x="626" y="110" font-family="var(--font-display)" font-size="11" fill="var(--text-secondary)">Ledoit-Wolf + HAR-RV</text>
+                        <text x="626" y="126" font-family="var(--font-display)" font-size="11" fill="var(--text-secondary)">492x492 covariance</text>
+                        <line x1="626" y1="140" x2="752" y2="140" stroke="var(--border)"/>
+                        <text x="626" y="160" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">+ Stock &amp; sector caps</text>
+                        <text x="626" y="178" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">+ Vol-target cash floor</text>
+                        <text x="626" y="196" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">+ 10 bps L1 trade cost</text>
+                        <text x="626" y="226" font-family="var(--font-mono)" font-size="9.5" fill="var(--accent)">4 Pluggable Policies</text>
+
+                        <!-- Arrows into OSQP -->
+                        <g stroke="var(--text-tertiary)" stroke-width="1.5" fill="none">
+                            <path d="M578,91 L596,91 L596,130 L612,130"/>
+                            <path d="M578,217 L596,217 L596,180 L612,180"/>
+                        </g>
+
+                        <!-- Execution Box -->
+                        <rect x="794" y="96" width="110" height="118" rx="6" fill="var(--bg-primary)" stroke="var(--border)" stroke-width="1.5"/>
+                        <text x="806" y="122" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--text-primary)">Next-Open</text>
+                        <text x="806" y="139" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--text-primary)">Paper Fill</text>
+                        <text x="806" y="164" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">Daily drift</text>
+                        <text x="806" y="180" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">-10 bps cost</text>
+                        <text x="806" y="196" font-family="var(--font-mono)" font-size="9.5" fill="var(--accent)">JSON feed</text>
+
+                        <line x1="766" y1="155" x2="794" y2="155" stroke="var(--accent)" stroke-width="1.8"/>
+                    </svg>
+                    <p class="figure-caption">Dual-track causal architecture. Current system boundary: the 492-ticker S&amp;P 500 + S&amp;P 400 universe is fixed at snapshot build time, so brand-new IPOs (e.g. a future SpaceX listing) do not appear automatically until added to the universe and warmed up (25 bars fast / 125 bars core).</p>
                 </div>
 
-                <h3>OSQP over SLSQP: Scaling the Optimizer</h3>
-                <p>Phase 4 used scipy's Sequential Least Squares Quadratic Programming (SLSQP) solver for 6 tickers with 24 optimization variables. The 31-ticker expansion pushed this to 99 variables (33 positions times 3: weights, buy amounts, and sell amounts, where trading activity is split into separate buy and sell variables to keep the optimization problem mathematically well-behaved). OSQP was selected because it solves convex QP problems using the Alternating Direction Method of Multipliers (ADMM), which decomposes the optimization into smaller subproblems that can be solved efficiently in sequence. This enables native warm-starting with Karush-Kuhn-Tucker (KKT) factorization reuse. KKT conditions are the system of equations that prove a solution is optimal given all constraints. Solving them requires an expensive matrix factorization step. Reuse means that when the problem structure hasn't changed since the last solve, you skip that step and start from yesterday's solution rather than from scratch. Since the covariance matrix only updates weekly while expected returns update daily, the factorization carries over for most daily solves, making the optimizer fast enough for daily rebalancing across 33 positions.</p>
-
-                <h3>Haiku over Sonnet for Sentiment Scoring: Cost-Benefit Engineering</h3>
-                <p>The system needed 116,000+ headlines scored across 31 tickers. A validation study scored a sample with both Claude Haiku and Claude Sonnet, yielding r=0.869 correlation. Haiku completed the full scoring run in 2 hours for $26. The Sonnet estimate was $260+ for negligible accuracy improvement. This 10x cost reduction with validated quality preservation is the kind of engineering tradeoff that matters at scale, and the validation methodology (correlation analysis before committing spend) is documented as part of the verification chain.</p>
-
-                <h3>Ensemble Architecture: Designing for Rotation</h3>
-                <p>In the current system, OHLCV-based strategies consistently degenerate and carry zero weight. The sentiment specialist carries all signal. So why keep the ensemble? Because the architecture is designed for the 31-ticker universe, not any single ticker. Across different sectors and market conditions, different strategy types may carry signal on different tickers. The Sortino-weighted allocator automatically discovers which strategies contribute and suppresses those that don't. No manual intervention required. The ensemble is the mechanism that makes the system extensible without retraining the allocation logic.</p>
+                <!-- Visual B: Interactive Risk Profile Dial -->
+                <div class="dial-shell" id="risk-dial">
+                    <div class="dial-tabs" role="tablist" aria-label="Risk profile constraints">
+                        <button type="button" class="dial-tab" data-dial="conservative">Conservative</button>
+                        <button type="button" class="dial-tab" data-dial="balanced">Balanced</button>
+                        <button type="button" class="dial-tab" data-dial="growth">Growth</button>
+                        <button type="button" class="dial-tab is-active" data-dial="active_swing">Active Swing</button>
+                    </div>
+                    <div class="dial-grid">
+                        <div class="dial-bars" id="dial-bars"></div>
+                        <div class="dial-desc" id="dial-desc"></div>
+                    </div>
+                </div>
             </section>
 
-            <!-- Section: Results -->
-            <section class="project-section" id="results">
-                <h2>Results</h2>
-                <p>Over 284 test days (January 2025 through February 2026), the optimized portfolio returned +29.6% with a 1.36 Sharpe ratio and -12.2% maximum drawdown. SPY returned +19.3% over the same period with a 0.66 Sharpe and -18.8% maximum drawdown. The equal-weight monthly baseline returned +10.7%.</p>
-                <p>The risk-adjusted story matters more than the raw return. The portfolio beat SPY by 10 percentage points while cutting maximum drawdown by a third and nearly doubling the Sharpe ratio. During the Q1 2025 broad market downturn, SPY drew down roughly 15%. The portfolio drew down 12.2% over the same period and recovered faster, pulling ahead from May onward.</p>
-                <p>The optimizer's behavior confirms the architecture is working as designed. Tech hit the 25% sector cap on 249 of 284 days. This was during NVIDIA's well-documented run, meaning the optimizer consistently wanted more tech exposure but the constraint prevented concentration risk. SPY allocation peaked at 46% in June 2025 during an uncertain transition, then dropped to zero when confidence returned. Energy (0.9% average) and Real Estate (1.8% average) received near-zero allocation, consistent with weak specialist accuracy on those tickers. Genuine sector rotation is visible across Healthcare, Industrial, Defense, Financials, and Logistics depending on the period.</p>
-                <div class="figure">
-                    <img src="../assets/images/portfolio_equity_curves.png" alt="Portfolio equity curves showing optimized portfolio vs SPY vs equal-weight vs cash over 284 test days">
-                    <p class="figure-caption">Equity curve comparison over 284 test days (January 2025 through February 2026). Portfolio achieved +29.6% return vs SPY +19.3% with significantly lower drawdown and higher risk-adjusted returns.</p>
-                </div>
-                <div class="figure">
-                    <img src="../assets/images/portfolio_monthly_heatmap.png" alt="Monthly sector allocation heatmap showing portfolio weight distribution across 10 sectors, SPY, and Cash">
-                    <p class="figure-caption">Monthly sector allocation showing optimizer behavior: Tech consistently near the 25% cap, SPY used as uncertainty buffer peaking at 46% in June 2025, and genuine rotation across Healthcare, Industrial, Defense, and Logistics.</p>
-                </div>
-                <div class="figure">
-                    <img src="../assets/images/portfolio_weight_evolution.png" alt="Portfolio sector allocation over time showing daily weight changes across all sectors">
-                    <p class="figure-caption">Daily sector allocation over the full test period. The stacked view shows how the optimizer shifts capital between sectors as sentiment signals evolve.</p>
-                </div>
-            </section>
+            <!-- 3. Two Development Story Cards -->
+            <section class="project-section" id="stories">
+                <h2>Development Stories</h2>
+                <p>The live tracker above is the result of eight phases of engineering, dead ends, and independent audits. Rather than hiding the mistakes, the full record is split into two focused write-ups.</p>
 
-            <!-- Section: MBSE Documentation -->
-            <section class="project-section" id="mbse">
-                <h2>MBSE Documentation</h2>
-                <p>This project applies International Council on Systems Engineering (INCOSE) Model-Based Systems Engineering (MBSE) methods to a quantitative finance software system. This cross-disciplinary application is deliberate: SE methods are well-established in aerospace and defense but rarely applied to software-only systems, and essentially never to quantitative finance. The documentation demonstrates that the methodology transfers, and that it reveals architectural risks that weren't visible during development.</p>
-                <p>The traceability chain follows the full V-model. Seven stakeholders with 47 documented needs decompose into 110 derived technical requirements and 17 system constraints, each traced forward to implementing architecture blocks and verification evidence.</p>
-                <p>The Cameo SysML v2 model contains the full package hierarchy: stakeholder packages, requirements with priority and implementation status metadata, 17 architecture block definitions with 51 typed attributes, a strategy generalization hierarchy (abstract Strategy specializing to MACrossover, BollingerBands, and TransformerSpecialist), and 106 satisfy relationships linking blocks to requirements.</p>
-                <p>The most valuable output of the retroactive MBSE process was identifying cross-cutting consistency risks invisible during development. Parameters like <code>risk_free_rate</code>, <code>transaction_cost</code>, and temporal cutoff dates must be synchronized across multiple modules with no enforcement mechanism. The constraint CON-SO-002.1 (ticker and sector additions must not require code changes) is formally violated: adding a single ticker currently requires editing at least four source files. These gaps are precisely what the traceability discipline is designed to surface.</p>
-                <div class="figure">
-                    <img src="../assets/images/temporal_enforcement_traceability.png" alt="SysML v2 traceability diagram showing six architecture blocks satisfying the cross-cutting temporal enforcement requirement REQ-RC-001.1">
-                    <p class="figure-caption">Cross-cutting temporal enforcement constraint (REQ-RC-001.1) with satisfy dependencies converging from six architecture blocks. Built in Cameo Systems Modeler using SysML v2.</p>
-                </div>
-                <div class="figure">
-                    <img src="../assets/images/package_explorer.png" alt="Cameo SysML v2 Package Explorer showing full model hierarchy with packages, part definitions, typed attributes, and satisfy relationships">
-                    <p class="figure-caption">Cameo SysML v2 Package Explorer showing model hierarchy: architecture packages with part definitions, typed attributes, documentation, and satisfy relationships linking blocks to requirements.</p>
-                </div>
-            </section>
+                <div class="story-grid">
+                    <a href="stock-transformer/phases-6-8.html" class="story-card">
+                        <div>
+                            <div class="card-tag">Latest Work &middot; Phases 6 to 8</div>
+                            <h3>Causal 492-Stock Rebuild, Null Tests, and the Fast-Swing Allocator</h3>
+                            <p>Rebuilding from scratch on 100% free public data: accepting a pre-registered Lazy Prices null result (CR-02/CR-03), eliminating Transformer collapse with ranking loss (0/21 collapses), proving XBRL ratios added no lift over price (p = 0.96), and auditing Active Swing across 2020-2026 (2025 OOS test year: Active Swing +22.9%, Growth +19.8%, Balanced +14.0% vs. SPY +17.6% and Rebalanced EW +15.6%).</p>
+                            <div class="story-meta-row">
+                                <span class="story-chip">492 Equities</span>
+                                <span class="story-chip">2025 OOS: +22.9% vs SPY +17.6%</span>
+                                <span class="story-chip">CR-02..CR-04</span>
+                            </div>
+                        </div>
+                        <span class="card-link">Read Phases 6-8 &rarr;</span>
+                    </a>
 
-            <!-- Section: Future Work -->
-            <section class="project-section" id="future">
-                <h2>What I'd Do Next</h2>
-                <p>These are scope boundaries that were set deliberately to keep the project focused, not gaps or regrets. Each one represents a natural next phase of development.</p>
-                <h3>Centralized Configuration</h3>
-                <p>The highest-impact architectural improvement would be consolidating parameters scattered across modules into a single configuration source. Risk-free rate appears in the optimizer, allocator, and backtester with no enforcement that they match. Transaction cost, temporal boundaries, and sector mappings are similarly distributed. This was a known simplification from the start. The MBSE traceability process confirmed it as the top architectural gap.</p>
-                <h3>Regime Detection</h3>
-                <p>The current system has no explicit awareness of bear vs. bull market conditions. Adding a state space model for longer-sequence regime detection would allow the allocator to adjust strategy weights based on detected market state rather than purely trailing Sortino performance. This was deferred to keep the initial architecture focused on the core signal generation and selection problem.</p>
-                <h3>Per-Ticker Hyperparameter Tuning</h3>
-                <p>The 31 transformer specialists were trained with identical hyperparameters. Given the variation in specialist accuracy across tickers (RTX at 0.630 vs. O at 0.374), per-ticker tuning is likely lower-hanging fruit than adding new model architectures. Standardized hyperparameters were a deliberate choice to isolate the effect of the sentiment signal without introducing a tuning confound.</p>
-                <h3>Automated Temporal Validation</h3>
-                <p>The look-ahead bias fix is structurally enforced, but there is no end-to-end pipeline test that validates it. A regression test injecting known future data and verifying it doesn't leak into decisions would close this gap permanently. Adding this test was deferred in favor of completing the MBSE documentation chain.</p>
+                    <a href="stock-transformer/phases-1-5.html" class="story-card">
+                        <div>
+                            <div class="card-tag">Earlier Work &middot; Phases 1 to 5</div>
+                            <h3>MBSE Architecture, LLM Sentiment, and the Look-Ahead Audit</h3>
+                            <p>The original 31-ticker system built with Cameo SysML v2 traceability (47 stakeholder needs, 110 requirements), OSQP optimization, and Claude Haiku news scoring -- plus the honest CR-01 forensic postscript showing how a +29.6% backtest collapsed to +1.9% once subtle look-ahead bugs were caught.</p>
+                            <div class="story-meta-row">
+                                <span class="story-chip">SysML v2 / MBSE</span>
+                                <span class="story-chip">OSQP ADMM</span>
+                                <span class="story-chip">CR-01 Audit</span>
+                            </div>
+                        </div>
+                        <span class="card-link">Read Phases 1-5 &rarr;</span>
+                    </a>
+                </div>
             </section>
 
         </div>
@@ -193,5 +292,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
+    <script src="../js/stock-tracker.js"></script>
 </body>
 </html>
