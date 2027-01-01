@@ -1,6 +1,6 @@
-/* GENERATED FROM mtb-suspension-twin/System-model/.cache/ast.json (OMG SysML v2 hash dcae5d06b7fa9e71) -- DO NOT EDIT BY HAND */
+/* GENERATED FROM mtb-suspension-twin/System-model/.cache/ast.json (OMG SysML v2 hash 1d280689ad246b63) -- DO NOT EDIT BY HAND */
 window.MTB_SYSML_MODEL = {
-  "hash": "dcae5d06b7fa9e71",
+  "hash": "1d280689ad246b63",
   "astCount": 8776,
   "reqCount": 22,
   "verCount": 37,
@@ -316,7 +316,7 @@ window.MTB_SYSML_MODEL = {
       "sub": "free momentum, tires, drag",
       "ns": "src/+dynamics",
       "def": "DynamicsModule",
-      "doc": "Programmatically builds the full 2-wheel free-longitudinal in-plane Simscape Multibody dynamic bike (free +X surge, +Y heave, and Rz pitch with no treadmill, no synthetic inertial pseudo-torque, and zero aero/rolling drag; rear linkage + telescopic front fork + front/rear wheel-radius contacts with tire friction clamp + torque-driven drivetrain + 3-DOF separate-momentum fore-aft/heave/pitch rider with drop/rise preview and Lyapunov MRAC adaptation, D-18, D-21, REQ-MST-018) from LinkageStruct, enforces post-assembly geometry check (CLAUDE.md rule 7), initializes at static equilibrium (StaticHold) before releasing at initial velocity v0 or controlled drop-rig entry, applies wheel-radius contact (REQ-MST-015) and ADR-003 shock force law (with Stribeck seal friction), records bottom-out events (REQ-MST-017), and computes M-1..M-7, speed retention, drivetrain work, 90 RPM pedal-bob loss, and MRAC metrics.",
+      "doc": "Programmatically builds the full 2-wheel free-longitudinal in-plane Simscape Multibody dynamic bike (free +X surge, +Y heave, and Rz pitch with no treadmill, no synthetic inertial pseudo-torque, and zero aero/rolling drag; rear linkage + telescopic front fork + front/rear wheel-radius contacts with tire friction clamp + torque-driven drivetrain + 3-DOF separate-momentum fore-aft/heave/pitch rider with drop/rise preview and Lyapunov MRAC adaptation, D-18, D-21, REQ-MST-018) from LinkageStruct, enforces post-assembly geometry check, initializes at static equilibrium (StaticHold) before releasing at initial velocity v0 or controlled drop-rig entry, applies wheel-radius contact (REQ-MST-015) and ADR-003 shock force law (with Stribeck seal friction), records bottom-out events (REQ-MST-017), and computes M-1..M-7, speed retention, drivetrain work, 90 RPM pedal-bob loss, and MRAC metrics.",
       "parts": [
         [
           "DiagramBuilder",
@@ -559,7 +559,7 @@ window.MTB_SYSML_MODEL = {
       "sub": "6-panel sheets, 10-test MP4s",
       "ns": "src/+viz",
       "def": "VizModule",
-      "doc": "Produces regenerable publication figures, standard 6-panel suspension engineering datasheets (shock force vs compression, wheel rate, axle path, leverage ratio, anti-squat/rise, kickback), and 2D MATLAB graphics + VideoWriter MP4 animations (CLAUDE.md rule 14, REQ-MST-030).",
+      "doc": "Produces regenerable publication figures, standard 6-panel suspension engineering datasheets (shock force vs compression, wheel rate, axle path, leverage ratio, anti-squat/rise, kickback), and 2D MATLAB graphics + VideoWriter MP4 animations (REQ-MST-030).",
       "parts": [
         [
           "animateDynamic",
@@ -969,7 +969,7 @@ window.MTB_SYSML_MODEL = {
       "o": [
         [
           "SN-1",
-          "A reader (engineer, hiring manager, rider) can see how several distinct, real rear suspension layouts behave over...",
+          "A reader (engineer, designer, rider) can see how several distinct, real rear suspension layouts behave over a...",
           "stakeholder need"
         ],
         [
@@ -1016,7 +1016,7 @@ window.MTB_SYSML_MODEL = {
       "id": "REQ-MST-024",
       "t": "Open-ended 8-bar synthesis",
       "s": "Open-ended generative topology synthesis shall support mobility-preserving M = 1 Assur-group graph mutations up to 8-bar linkages (N <= 8, J1 <= 10: dyad addition/pruning, revolute-prismatic joint transmutation, arbitrary body-pair shock mount rewiring, caliper/idler mutation) and an optional M = 1 auxiliary mini-damper/spring across any second distinct pair of linkage bodies, enforcing REQ-MST-023 buildable packaging, penalizing extra bearing/damper complexity in search scoring, tracking canonical graph signatures, and matching Simscape Tier 1 and conservative Tier 2 physics.",
-      "rat": "Fixed template parameterization cannot invent unenumerated 6-bar/8-bar link graphs, organic prismatic sliders, or secondary linkage-driven mini-dampers. Assur-group graph mutations with explicit complexity penalties allow alien topologies to compete fairly against simpler 4-bar and 6-bar mechanisms under identical Simscape evaluation.",
+      "rat": "Fixed template parameterization cannot invent unenumerated 6-bar/8-bar link graphs, organic prismatic sliders, or secondary linkage-driven mini-dampers. Assur-group graph mutations with explicit complexity penalties allow unfamiliar topologies to compete fairly against simpler 4-bar and 6-bar mechanisms under identical Simscape evaluation.",
       "phase": "Phase 4",
       "by": [
         [
@@ -1112,7 +1112,7 @@ window.MTB_SYSML_MODEL = {
       "o": [
         [
           "SN-1",
-          "A reader (engineer, hiring manager, rider) can see how several distinct, real rear suspension layouts behave over...",
+          "A reader (engineer, designer, rider) can see how several distinct, real rear suspension layouts behave over a...",
           "stakeholder need"
         ],
         [

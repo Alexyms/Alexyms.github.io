@@ -40,7 +40,7 @@
                 <span class="status-pill"><span class="status-dot"></span>PILLAR 03 &middot; ADAPTIVE CONTROL &amp; BIOMECHANICS</span>
             </div>
             <h1 class="project-hero-title">Human-Bandwidth 3-DOF MRAC Rider Control</h1>
-            <p class="project-hero-summary">A mountain bike rider is 85% of the system mass and is not a rigid lump bolted to the frame. Building a physically plausible adaptive rider controller turned out to be just as decisive for realistic suspension design as the linkage itself.</p>
+            <p class="project-hero-summary">In this model, the 80 kg rider is 89% of the total system mass (with 80% of rider mass in the suspended 3-DOF torso) and is not a rigid lump bolted to the frame. Building a physically plausible adaptive rider controller turned out to be just as decisive for realistic suspension behavior as the linkage itself.</p>
             <div class="project-metrics-bar">
                 <div class="metric">
                     <span class="metric-value">3-DOF</span>
@@ -69,7 +69,7 @@
             <section class="project-section">
                 <span class="section-eyebrow">01 / Closed-Loop Simulink Architecture</span>
                 <h2>The Real Control System: Simulink / Simscape Block Diagram</h2>
-                <p>When we ran our first roll-off drops with a rigid 1-DOF ballast rider, the bike nose-dived like an old ragdoll video game. Worse, our first fast-bandwidth 3-DOF controller reacted at <code>4.5 Hz</code> and artificially pumped out 90 RPM pedal bob faster than human muscles can move. The diagram below mirrors the exact programmatic Simulink signal loop wired inside <code>src/+dynamics/buildModel.m</code> and <code>src/+rider/mracLaw.m</code>.</p>
+                <p>When I ran the first roll-off drops with a rigid 1-DOF ballast rider, the bike nose-dived like an old ragdoll video game. Worse, the first fast-bandwidth 3-DOF controller reacted at <code>4.5 Hz</code> and artificially pumped out 90 RPM pedal bob faster than human muscles can move. The diagram below mirrors the exact programmatic Simulink signal loop wired inside <code>src/+dynamics/buildModel.m</code> and <code>src/+rider/mracLaw.m</code>.</p>
 
                 <div class="sysml-svg-wrap">
                     <svg viewBox="0 0 960 400" role="img" aria-label="Simulink closed-loop control block diagram for the 3-DOF human-bandwidth Lyapunov MRAC rider controller and Simscape Multibody bike plant">
@@ -174,7 +174,7 @@
                         <rect x="392" y="344" width="442" height="22" rx="11" fill="var(--bg-primary)" stroke="#C48418" stroke-width="1.2"/>
                         <text x="613" y="359" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" font-weight="600" fill="#C48418">STATE FEEDBACK BUS: theta, thetaDot, a_feltX, F_nF, F_nR, v_torso</text>
                     </svg>
-                    <p class="figure-caption"><strong>Closed-Loop Simulink Control Architecture:</strong> Mirrors the exact programmatic signal routing in <code>src/+dynamics/buildModel.m</code> and <code>src/+rider/mracLaw.m</code> -- combining 1.0 m terrain preview, ~1.0 Hz human sensory filtering, momentum/grip balancing, Hill muscle speed limits, and 6-state continuous Lyapunov MRAC adaptation.</p>
+                    <p class="figure-caption"><strong>Closed-Loop Simulink Control Architecture:</strong> Mirrors the exact programmatic signal routing in <code>src/+dynamics/buildModel.m</code> and <code>src/+rider/mracLaw.m</code>, combining 1.0 m terrain preview, ~1.0 Hz human sensory filtering, momentum/grip balancing, Hill muscle speed limits, and 6-state continuous Lyapunov MRAC adaptation.</p>
                 </div>
             </section>
 
@@ -265,11 +265,11 @@
             <section class="project-section section-divided">
                 <span class="section-eyebrow">03 / Frequency Response &amp; Online Adaptation</span>
                 <h2>Human-Bandwidth Bode Plot &amp; Multi-Hit Drop Learning</h2>
-                <p>Two classic control-system plots prove why the rider model behaves like a human athlete rather than a superhuman robot: the <strong>Bode plot (left)</strong> shows our ~1.0 Hz sensory filter attenuating 3.0 Hz (90 RPM) pedaling pulses by <code>-10.0 dB</code> while preserving full authority on slopes and braking; the <strong>time-domain step/drop plot (right)</strong> shows Lyapunov MRAC adapting <code>theta_Kp</code> from <code>1.0 -> 1.75</code> after Drop #1 to cut nose-dive pitch by more than half on Drop #2.</p>
+                <p>Two control-system plots show how the rider model is held to human speed: the <strong>Bode plot (left)</strong> shows the ~1.0 Hz sensory filter attenuating 3.0 Hz (90 RPM) pedaling pulses by <code>-10.0 dB</code> while preserving full authority on slopes and braking; the <strong>time-domain step/drop plot (right)</strong> shows Lyapunov MRAC adapting <code>theta_Kp</code> from <code>1.0 -> 1.75</code> after Drop #1 to cut nose-dive pitch by more than half on Drop #2.</p>
 
                 <div class="figure">
                     <img src="../../assets/images/mtb/fig_mrac_bode_and_step.png" alt="Left: Human-bandwidth 1.0 Hz sensory filter Bode plot vs 4.5 Hz unfiltered controller; Right: Multi-hit drop pitch tracking and online Lyapunov theta_Kp adaptation">
-                    <p class="figure-caption"><strong>Control System Frequency &amp; Time Response:</strong> Left -- Bode magnitude showing exact -10.0 dB attenuation at 3.0 Hz (90 RPM pedal cadence) so the rider cannot artificially absorb pedal bob. Right -- Exact integration of <code>rider.mracLaw</code> across two consecutive drops showing passive nose-dive vs. MRAC tracking and online gain adaptation.</p>
+                    <p class="figure-caption"><strong>Control System Frequency &amp; Time Response:</strong> Left: Bode magnitude showing exact -10.0 dB attenuation at 3.0 Hz (90 RPM pedal cadence) so the rider cannot artificially absorb pedal bob. Right: Exact integration of <code>rider.mracLaw</code> across two consecutive drops showing passive nose-dive vs. MRAC tracking and online gain adaptation.</p>
                 </div>
 
                 <div class="figure">
@@ -290,7 +290,7 @@
 
                 <div class="callout">
                     <div class="callout-title">Control-Structure Coupling Insight</div>
-                    <p>Because the rider has independent mass and momentum on a free-surge chassis, a harsh bike forces the adaptive controller to burn measurable mechanical muscle work (<code>riderMuscleWork_J</code>) and larger fore-aft corrections just to hold balance -- exposing chassis pitch instability that fixed-mass bench tests miss completely.</p>
+                    <p>Because the rider has independent mass and momentum on a free-surge chassis, a harsh bike forces the adaptive controller to burn measurable mechanical muscle work (<code>riderMuscleWork_J</code>) and larger fore-aft corrections just to hold balance, exposing chassis pitch instability that fixed-mass bench tests miss completely.</p>
                 </div>
 
                 <div class="callout" style="margin-top:var(--space-lg);">

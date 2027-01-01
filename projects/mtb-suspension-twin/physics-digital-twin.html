@@ -40,7 +40,7 @@
                 <span class="status-pill"><span class="status-dot"></span>PILLAR 02 &middot; FIRST-PRINCIPLES MULTIBODY PHYSICS</span>
             </div>
             <h1 class="project-hero-title">Simscape Multibody Physics Digital Twin</h1>
-            <p class="project-hero-summary">Every bike model is constructed programmatically in memory from a declarative JSON graph -- zero hand-edited Simulink files -- and verified against closed-form analytical solutions and 2D conservative energy accounting.</p>
+            <p class="project-hero-summary">Every bike model is constructed programmatically in memory from a declarative JSON graph, with no hand-edited Simulink files, and verified against closed-form analytical solutions and 2D conservative energy accounting.</p>
             <div class="project-metrics-bar">
                 <div class="metric">
                     <span class="metric-value">1.87e-5</span>
@@ -69,7 +69,7 @@
             <section class="project-section">
                 <span class="section-eyebrow">01 / Visual Free-Body Mechanics</span>
                 <h2>How the Bike Moves: Coordinate Axes &amp; Real-World Forces</h2>
-                <p>Early suspension simulators pull a bike across terrain at a fixed horizontal speed. That "treadmill" shortcut secretly injects infinite horizontal energy whenever a tire hits a rock, erasing the exact reason high-pivot rearward axle paths exist: <strong>carrying momentum over square edges</strong>. Our digital twin mounts the chassis on a completely free 3-DOF planar frame (<code>+X</code> surge, <code>+Y</code> heave, <code>Rz</code> pitch) so rock hits genuinely scrub forward speed, chain tension reacts through the idler, and brake torques pitch the chassis.</p>
+                <p>Early suspension simulators pull a bike across terrain at a fixed horizontal speed. That "treadmill" shortcut injects artificial horizontal energy whenever a tire hits a rock, erasing the exact reason high-pivot rearward axle paths exist: <strong>carrying momentum over square edges</strong>. This digital twin mounts the chassis on a completely free 3-DOF planar frame (<code>+X</code> surge, <code>+Y</code> heave, <code>Rz</code> pitch) so rock hits scrub forward speed, chain tension reacts through the idler, and brake torques pitch the chassis.</p>
 
                 <div class="sysml-svg-wrap">
                     <svg viewBox="0 0 940 430" role="img" aria-label="Annotated mountain bike free-body diagram showing global coordinate axes, 3-DOF rider, 2D leading-edge tire impact, chain tension, braking torque, shock force, and pivot bearing drag">
@@ -154,7 +154,7 @@
                         <!-- 1. Rider 3-DOF Fore-Aft & Heave -->
                         <line x1="395" y1="92" x2="452" y2="92" stroke="#2272B2" stroke-width="2.2" marker-start="url(#fa-b)" marker-end="url(#fa-b)"/>
                         <line x1="426" y1="118" x2="426" y2="62" stroke="#2272B2" stroke-width="2.0" marker-end="url(#fa-b)"/>
-                        <text x="234" y="42" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#2272B2">3-DOF Suspended Rider (80% Mass)</text>
+                        <text x="234" y="42" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#2272B2">3-DOF Suspended Rider (80 kg, 89% System Mass)</text>
                         <text x="234" y="57" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">Heave + Pitch + Fore-Aft Hip Shift</text>
                         <line x1="378" y1="62" x2="412" y2="86" stroke="#2272B2" stroke-width="1" stroke-dasharray="3 2"/>
 
@@ -191,7 +191,7 @@
                         <text x="26" y="167" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">T_chain sets Anti-Squat &amp; 0.5 deg KB</text>
                         <line x1="226" y1="165" x2="346" y2="254" stroke="#C48418" stroke-width="1" stroke-dasharray="3 2"/>
                     </svg>
-                    <p class="figure-caption"><strong>Free-Body Mechanics Diagram:</strong> Every arrow above is a real Newtonian force or torque inside Simscape Multibody -- zero treadmill speed-forcing and zero linearized small-angle linkage shortcuts.</p>
+                    <p class="figure-caption"><strong>Free-Body Mechanics Diagram:</strong> Every arrow above is a real Newtonian force or torque inside Simscape Multibody, with no treadmill speed-forcing and no linearized small-angle linkage shortcuts.</p>
                 </div>
             </section>
 
@@ -231,7 +231,7 @@
                             </div>
                             <div class="eq-legend-item eq-legend-item--amber">
                                 <strong>Stribeck Quad-Ring Seal Friction</strong>
-                                55 N breakaway / 35 N sliding for pressurized Air cans vs. 12 N / 8 N for Coil -- the physical driver of Coil small-bump compliance (rho = +0.87).
+                                55 N breakaway / 35 N sliding for pressurized Air cans vs. 12 N / 8 N for Coil, the physical driver of Coil small-bump compliance (rho = +0.87).
                             </div>
                             <div class="eq-legend-item eq-legend-item--red">
                                 <strong>D-15 Bottom-Out Bumper</strong>
@@ -301,7 +301,7 @@
                         <div class="eq-legend-grid">
                             <div class="eq-legend-item eq-legend-item--amber">
                                 <strong>Full-Complement Lip-Seal Drag</strong>
-                                Constant grease/seal drag per Enduro MAX 6902 bearing -- unlike pressurized shock seals, ball bearings have zero breakaway stiction spike.
+                                Constant grease/seal drag per Enduro MAX 6902 bearing. Unlike pressurized shock seals, ball bearings have zero breakaway stiction spike.
                             </div>
                             <div class="eq-legend-item eq-legend-item--green">
                                 <strong>Virtual-Work Radial Load Scaling</strong>
@@ -320,7 +320,7 @@
             <section class="project-section section-divided">
                 <span class="section-eyebrow">03 / Real-World Trail Test Battery</span>
                 <h2>All 10 Deterministic Trail Regimes Visualized</h2>
-                <p>Every candidate in the Cluster Atlas runs through one compiled Fast-Restart Simscape model across ten complementary real-world scenarios -- from 120 mm square-edge curbs and ISO root chatter to +8 deg technical rock climbs, 0.82 g compression G-outs, and -18 deg steep braking ledges.</p>
+                <p>Every candidate in the Cluster Atlas runs through one compiled Fast-Restart Simscape model across ten complementary real-world scenarios, from 120 mm square-edge curbs and ISO root chatter to +8 deg technical rock climbs, 0.82 g compression G-outs, and -18 deg steep braking ledges.</p>
 
                 <div class="figure">
                     <img src="../../assets/images/mtb/fig_test_battery_profiles.png" alt="10-panel visual atlas of all ten deterministic trail terrain profiles and test regimes">
@@ -332,7 +332,7 @@
                     <div class="tracker-header" style="margin-bottom:var(--space-md);">
                         <div class="tracker-title-block">
                             <h3 style="margin:0 0 0.2rem 0;font-size:1.12rem;">Live Simscape Replay: All 10 Trail Tests Back-to-Back</h3>
-                            <p class="tracker-subtitle">Winning Buildable Watt DELTA 6-Bar [Air] simulated under one compiled Fast-Restart Simscape model across every regime above. Click any test card to jump directly to that impact.</p>
+                            <p class="tracker-subtitle">Selected Buildable Watt DELTA 6-Bar [Air] simulated under one compiled Fast-Restart Simscape model across every regime above (Chapter 04 uses 10.8 m/s vs. 8.5 m/s in the Cluster Atlas to clear the 3.0 m tabletop). Click any test card to jump directly to that impact.</p>
                         </div>
                     </div>
                     <div class="video-stage">
@@ -399,7 +399,7 @@
                         </button>
                     </div>
                     <p class="tracker-footnote">
-                        <strong>Visual Key:</strong> Dark charcoal tires = ground contact; <strong>amber-orange tires = wheel airborne / 0 N contact force</strong>; amber rear shock flashes <strong>crimson red</strong> when hitting the hard bottom-out elastomer stop. <strong>Honest Model Note (Chapter 04 -- SC-10 Jump):</strong> The rider nearly goes over the bars mid-air due to real rear-wheel rebound buck off the 19.5 deg curved lip -- a candid view of where a ~1.0 Hz reactive balance loop stops and feedforward jump-lip preload begins (see Part 3: Rider Control).
+                        <strong>Visual Key:</strong> Dark charcoal tires = ground contact; <strong>amber-orange tires = wheel airborne / 0 N contact force</strong>; amber rear shock flashes <strong>crimson red</strong> when hitting the hard bottom-out elastomer stop. <strong>Model Limitation (Chapter 04, SC-10 Jump):</strong> The rider nearly goes over the bars mid-air due to real rear-wheel rebound buck off the 19.5 deg curved lip. This is where a ~1.0 Hz reactive balance loop stops and feedforward jump-lip preload begins (see Part 3: Rider Control).
                     </p>
                 </div>
             </section>
@@ -417,7 +417,7 @@
 
                 <div class="figure">
                     <img src="../../assets/images/mtb/fig_design_sheets_comparison.png" alt="Multi-bike overlay of standard 6-panel suspension curves">
-                    <p class="figure-caption"><strong>Simulated 3-Bike Curve Overlay (30% Sag Air):</strong> Cross-topology comparison of Watt DELTA 6-Bar (phi = -86 deg), Open 8-Bar 10R, and Stock Dreadnought V2 evaluated through identical normalized contracts -- showing axle path, leverage ratio, shock force, static wheel force, anti-squat/anti-rise, and descending pedal kickback.</p>
+                    <p class="figure-caption"><strong>Simulated 3-Bike Curve Overlay (30% Sag Air):</strong> Cross-topology comparison of Watt DELTA 6-Bar (phi = -86 deg), Open 8-Bar 10R, and Stock Dreadnought V2 evaluated through identical normalized contracts, showing axle path, leverage ratio, shock force, static wheel force, anti-squat/anti-rise, and descending pedal kickback.</p>
                 </div>
             </section>
 

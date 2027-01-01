@@ -41,8 +41,8 @@
                 <a href="rider-control.html">Rider Control</a>
                 <a href="generative-design.html">Generative Design</a>
             </nav>
-            <h1 class="project-hero-title">How the system was designed, verified and kept honest</h1>
-            <p class="project-hero-summary">An offline SysML v2 system model ties every suspension design decision to the exact MATLAB and Simscape software behind it and the automated tests that guard it. The same architecture lets a laptop screen 38,000 novel linkages in milliseconds while holding full multibody accuracy.</p>
+            <h1 class="project-hero-title">How the system was designed, verified and reviewed</h1>
+            <p class="project-hero-summary">An offline SysML v2 system model ties every suspension design decision to the exact MATLAB and Simscape software behind it and the automated tests that guard it. The same architecture lets a laptop screen 38,000 candidate linkages across two buildable searches (22,000 template-based and 16,000 open-ended) in milliseconds per design while holding full multibody accuracy.</p>
         </div>
     </header>
 
@@ -52,7 +52,7 @@
             <!-- 1. Clickable Function Flow Diagram (Generated from OMG SysML v2 AST) -->
             <section class="project-section">
                 <h2>What the system does</h2>
-                <p>I started from what a suspension engineer or product manager needs to decide and worked backward. Nine modular functions came out of it, written in SysML v2 -- a plain-text language for describing systems -- and validated strictly offline against the official OMG kernel (<code>8,776</code> AST elements, hash <code>dcae5d06b7fa9e71</code>, zero external server publishing). Every box below, its description, its contracts, and its tests are generated directly from those model files, not drawn by hand.</p>
+                <p>I started from what a suspension engineer or product manager needs to decide and worked backward. Nine modular functions came out of it, written in SysML v2 (a plain-text language for describing systems) and validated against the official OMG kernel (<code>8,776</code> model elements). Every box below, its description, its contracts, and its tests are generated directly from those model files, not drawn by hand.</p>
 
                 <div class="arch-panel arch-scroll">
                     <svg class="fn-svg" viewBox="0 0 1040 420" role="img" aria-label="The nine system functions and what flows between them">
@@ -128,7 +128,7 @@
                         <g data-f="topology" tabindex="0" role="button">
                             <rect class="fn-box" x="708" y="158" width="272" height="86" rx="6"/>
                             <text class="fn-title" x="724" y="187">Invent new layouts</text>
-                            <text class="fn-sub" x="724" y="208">~9 ms Newton solver, 4..8-bar</text>
+                            <text class="fn-sub" x="724" y="208">~9.7 ms Newton solver, 4..8-bar</text>
                             <text class="fn-sub" x="724" y="225">Assur mutations + packaging gates</text>
                         </g>
 
@@ -179,7 +179,7 @@
 
                 <details class="arch-src">
                     <summary>See the same 27 contracts as an interactive N2 matrix</summary>
-                    <p class="arch-cap" style="margin-bottom:0.8rem;">Each mark is one subsystem handing typed data to another -- read along the row (provider) and down to the column (consumer). Point at or click any square to read the exact contract written in <code>02_interfaces.sysml</code>. Notice the empty cell between <strong>Simulate the ride</strong> and <strong>Invent new layouts</strong>: zero direct imports cross that wall.</p>
+                    <p class="arch-cap" style="margin-bottom:0.8rem;">Each mark is one subsystem handing typed data to another. Read along the row (provider) and down to the column (consumer). Point at or click any square to read the exact contract written in <code>02_interfaces.sysml</code>. Notice the empty cell between <strong>Simulate the ride</strong> and <strong>Invent new layouts</strong>: zero direct imports cross that wall.</p>
                     <div class="arch-panel">
                         <div class="dsm-w">
                             <div id="dsm"></div>
@@ -197,7 +197,7 @@
             <!-- 4. Performance Speedup Through Architecture -->
             <section class="project-section section-divided">
                 <h2>From 2.3 seconds to 9.7 milliseconds</h2>
-                <p>Compiling and sweeping one linkage in Simscape Multibody takes 2.3 seconds, and running a full 10-trail dynamic battery takes roughly 28 seconds. Exploring 38,000 generative candidates that way would have taken days on a laptop. Keeping the geometry contract identical across tiers let us insert a closed-form 2D Newton-Raphson solver right in front of Simscape without giving up an inch of physical trust.</p>
+                <p>Compiling and sweeping one linkage in Simscape Multibody takes 2.3 seconds, and running a full 10-trail dynamic battery takes roughly 28 seconds. Exploring 38,000 generative candidates across the template-based (22,000) and open-ended (16,000) buildable searches that way would have taken days on a laptop. Keeping the geometry contract identical across tiers allowed a fast 2D Newton-Raphson solver to run in front of Simscape, with every promoted design checked against it.</p>
 
                 <div class="arch-panel">
                     <h3 style="margin:0 0 0.15rem;">Time to evaluate one candidate linkage</h3>
@@ -222,7 +222,7 @@
                 <div class="arch-three">
                     <div class="arch-panel">
                         <h3>Screen fast, verify slow</h3>
-                        <p>Tier 0 rejects 99% of impossible or tire-rubbing layouts in milliseconds. Only the buildable niche champions enter full Simscape kinematic and 10-trail dynamic verification.</p>
+                        <p>Tier 0 rejects roughly two-thirds of impossible or tire-rubbing layouts (60.5% in open-ended search, 71.2% in template search) in milliseconds. Only the buildable niche champions enter full Simscape kinematic and 10-trail dynamic verification.</p>
                     </div>
                     <div class="arch-panel">
                         <h3>Never trade accuracy for speed</h3>
@@ -235,15 +235,15 @@
                 </div>
             </section>
 
-            <!-- 5. What 29 Independent Audits Changed -->
+            <!-- 5. What 29 Separate-Session Reviews Changed -->
             <section class="project-section section-divided">
-                <h2>What 29 independent audits changed</h2>
-                <p>Every major milestone went through an adversarial review in a fresh context window tasked with breaking the work, not approving it (<code>CR-01</code> through <code>CR-29</code>). Here are five concrete flaws those audits caught before they reached the final results.</p>
+                <h2>What 29 separate-session reviews changed</h2>
+                <p>Every major milestone went through an adversarial review in a fresh context window tasked with breaking the work, not approving it (<code>CR-01</code> through <code>CR-29</code>). Here are five concrete flaws those reviews caught before they reached the final results.</p>
 
                 <table class="arch-dtab">
                     <thead>
                         <tr>
-                            <th style="width:46%;">What an audit or failure check found</th>
+                            <th style="width:46%;">What a review or failure check found</th>
                             <th>What changed</th>
                         </tr>
                     </thead>
@@ -329,20 +329,20 @@
                     </div>
                     <div class="arch-panel">
                         <h3>Breaking it on purpose</h3>
-                        <p style="margin-bottom:0.75rem;">A test that has never failed proves very little. Over 78 planted faults -- bad assembly coordinates, toggle lockouts, tire collisions, overloaded bearings, and even deliberate drift planted in the SysML reconciler itself -- were injected to prove the guardrails actually trigger.</p>
+                        <p style="margin-bottom:0.75rem;">A test that has never failed proves very little. Over 78 planted faults (bad assembly coordinates, toggle lockouts, tire collisions, overloaded bearings, and even deliberate drift planted in the SysML reconciler itself) were injected to prove the guardrails actually trigger.</p>
                         <p>If a planted fault slipped past a check silently, the check itself was treated as broken and fixed before moving on.</p>
                     </div>
                 </div>
 
                 <div class="arch-nums">
-                    <div><b>29</b><span>independent audits (CR-01..CR-29)</span></div>
+                    <div><b>29</b><span>separate-session reviews</span></div>
                     <div><b>22</b><span>hard requirements, 0 orphans</span></div>
                     <div><b>8,776</b><span>offline OMG AST elements, 0 drift</span></div>
-                    <div><b>38,000+</b><span>generative candidates screened</span></div>
+                    <div><b>38,000</b><span>buildable-search candidates (22k + 16k)</span></div>
                 </div>
             </section>
 
-            <!-- 7. Candid Engineering Reflection -->
+            <!-- 7. Engineering Reflection -->
             <section class="project-section section-divided">
                 <h2>What I would do differently</h2>
                 <p>Keeping the SysML v2 model at <strong>9 coarse MOSA subsystems</strong> instead of modeling every individual file paid off immediately: internal rewrites inside <code>+dynamics</code> and <code>+topology</code> never broke the architecture or required busywork updates. Where I would tighten the sequence next time is on physical realism gates: putting human neuromuscular bandwidth limits (<code>~1.0 Hz</code>), a jump-lip feedforward takeoff primitive (preventing the <code>SC-10</code> dead-sailor nose-dive), and physical packaging gates (<code>REQ-MST-023</code>) into the baseline requirements before running the first unconstrained generative search would have saved an entire mid-project rescore cycle.</p>
