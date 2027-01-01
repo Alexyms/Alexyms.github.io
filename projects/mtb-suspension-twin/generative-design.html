@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative Topology Synthesis &amp; Cluster Atlas - Alex Moroz-Smietana</title>
+    <meta name="description" content="Executive and technical walkthrough of constrained Assur-group generative suspension synthesis up to 8-bar + auxiliary bump-stop, turning 16,000 laptop simulations into a product-line Cluster Atlas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/mtb-showcase.css?v=10tests">
+</head>
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../../" class="nav-name">AMS</a>
+            <div class="nav-links">
+                <a href="../../#projects">Projects</a>
+                <a href="../../#research">Research</a>
+                <a href="../../#about">About</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="project-hero">
+        <div class="container">
+            <a href="../mtb-suspension-twin.html" class="project-hero-back">&larr; Back to MTB Suspension Twin hub</a>
+            <div class="status-row">
+                <span class="status-pill"><span class="status-dot"></span>PILLAR 04 &middot; GENERATIVE R&amp;D &amp; PORTFOLIO STRATEGY</span>
+            </div>
+            <h1 class="project-hero-title">Generative Topology Synthesis &amp; Cluster Atlas</h1>
+            <p class="project-hero-summary">How an engineering team moves beyond tweaking yesterday's familiar designs to systematically discovering new, manufacturable concepts on a laptop -- and turning raw physics into clear product-line strategy before cutting metal.</p>
+            <div class="project-metrics-bar">
+                <div class="metric">
+                    <span class="metric-value">~9.7 ms</span>
+                    <span class="metric-label">Per-Concept Screen</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">16,000+</span>
+                    <span class="metric-label">Concepts Explored</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">200</span>
+                    <span class="metric-label">Buildable Unique Graphs</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">k = 6</span>
+                    <span class="metric-label">Validated Archetypes (ARI 1.0)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="project-body hub-wide">
+        <div class="container">
+
+            <!-- 1. Executive & Plain-Language Overview -->
+            <section class="project-section">
+                <span class="section-eyebrow">01 / Plain-Language Overview &amp; R&amp;D Impact</span>
+                <h2>From Trial-and-Error Prototyping to a Product Portfolio Map</h2>
+                <p>Most mechanical product development starts by picking a layout the team already knows -- a familiar 4-bar bike linkage, a known pump housing, or last year's chassis -- and nudging bolt locations until a prototype feels acceptable. That approach is safe, but it rarely leaves the neighborhood of what competitors already sell, and each physical mule burns months and tens of thousands of dollars.</p>
+                <p><strong>Generative topology synthesis flips that workflow.</strong> Instead of asking a computer to polish one human sketch, we give it the laws of physics, a set of strict real-world buildability guardrails (tire clearance, ground clearance, bearing loads, water-bottle fit), and permission to add, remove, or rewire mechanical links. The software then explores tens of thousands of distinct mechanisms in minutes, keeps the best specialist in every performance niche, and hands leadership a clear map of what is physically possible.</p>
+
+                <div class="process-flow-grid">
+                    <div class="process-step">
+                        <span class="process-step-num">STEP 01</span>
+                        <h4>Lock Physical Guardrails</h4>
+                        <p>Define hard manufacturing and durability gates up front -- tire clearance, bottom-bracket clearance, minimum link lengths, and realistic bearing loads -- so the solver cannot "cheat."</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="process-step-num">STEP 02</span>
+                        <h4>Screen 16,000 Ideas Fast</h4>
+                        <p>An exact 5-10 ms math solver evaluates thousands of novel 4-bar, 6-bar, and 8-bar layouts on a single laptop, automatically populating every riding niche rather than collapsing to one guess.</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="process-step-num">STEP 03</span>
+                        <h4>Stress-Test Finalists</h4>
+                        <p>Only clean, buildable survivors advance into the full Simscape Multibody physics twin, where an adaptive 3-DOF rider tests each design across 10 real-world trail scenarios.</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="process-step-num">STEP 04</span>
+                        <h4>Map the Product Line</h4>
+                        <p>Unsupervised clustering groups the finalists into clear performance archetypes, giving engineering managers and product leads quantitative trade-offs for every market segment.</p>
+                    </div>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">Leadership Lesson: Why Guardrails Matter More Than Raw Search Power</div>
+                    <p>Our very first unconstrained search "won" on paper by routing metal bars straight through the spinning rear tire and dangling brackets below the bottom bracket. Later, our open-ended 8-bar search invented a high-scoring auxiliary bump-stop driven by a linear slide -- clever mathematically, but vulnerable to mud, frame flex, and field wear on a real mountain bike. Catching those failure modes, codifying them into hard buildability gates (<code>REQ-MST-023</code>), and re-engineering the linear slide into 10 sealed cartridge bearings (<code>RMSE = 0.14 mm</code> match) is the real work of engineering leadership: <strong>pairing algorithmic exploration with manufacturability and field reliability.</strong></p>
+                </div>
+            </section>
+
+            <!-- 2. Portfolio Strategy & Decision Map -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">02 / Turning Physics into Product Portfolio Decisions</span>
+                <h2>The Cluster Atlas: Choosing the Right Architecture for Each Customer</h2>
+                <p>A common trap in R&amp;D is chasing a single mythical "best design." In reality, a cross-country racer, an enduro racer, and a bike-park freerider value opposing physical traits. By evaluating <strong>24 strictly buildable configurations</strong> (12 frame architectures x Air and Coil shocks) across all 10 trail regimes with real pivot bearing drag enabled, we let the physics data organize itself into a portfolio decision map.</p>
+
+                <div class="exec-grid">
+                    <div class="exec-card">
+                        <span class="exec-card-kicker">Finding 01 &middot; Architecture Split</span>
+                        <h3>The High-Pivot Idler Divide</h3>
+                        <p>Unsupervised PCA immediately split the market along its strongest physical axis: high-pivot idler frames cut pedal kickback by 70-98% and improve steep climbing grip, while conventional frames save weight and complexity for XC/Trail bikes.</p>
+                    </div>
+                    <div class="exec-card">
+                        <span class="exec-card-kicker">Finding 02 &middot; Component Synergy</span>
+                        <h3>Air vs. Coil Is a Systems Choice</h3>
+                        <p>Coil shocks dominate small-bump chatter speed (55 N vs. 12 N seal friction) but require progressive linkages to avoid bottoming out. Pairing a linear coil with a progressive 6-bar or auxiliary bump-stop resolves that trade-off cleanly.</p>
+                    </div>
+                    <div class="exec-card">
+                        <span class="exec-card-kicker">Finding 03 &middot; White Space vs. Physics Walls</span>
+                        <h3>Reading Empty Space on the Map</h3>
+                        <p>The empty upper-right corner of the PCA map is not a missed opportunity -- it is a hard physical Pareto boundary for passive springs. Knowing where that wall sits tells a product team when to invest in active/position-sensitive hydraulic damping instead of endless frame tweaks.</p>
+                    </div>
+                </div>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_cluster_pca_biplot.png" alt="Cluster Atlas PCA performance space biplot and k-means vs Ward validation">
+                    <p class="figure-caption"><strong>Portfolio Performance Map (PCA Biplot, 70.9% Variance in Top 3 Axes):</strong> Each dot is a full 10-trail Simscape evaluation. Moving right improves kickback and technical climb traction (High-Pivot Idler architectures); moving up increases big-hit drop and G-out reserve (progressive Air &amp; auxiliary bump-stop). Independent K-Means++ and Ward clustering agree with 100% consistency (<code>k = 6, ARI = 1.000</code>).</p>
+                </div>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_discipline_decision_map.png" alt="5-Discipline Decision Map showing how winning suspension platforms change by riding segment">
+                    <p class="figure-caption"><strong>5-Discipline Product Decision Map:</strong> Translates identical physics simulations into five distinct customer segments. <strong>Watt DELTA 6-Bar [Air]</strong> captures the all-round Enduro Race sweet spot (<code>0.785</code>), <strong>Open 8-Bar + Aux [Air]</strong> dominates Bike Park / Freeride (<code>2.32 m</code> flat-drop reserve), while low-friction Coil configurations lead XC/Trail, All-Mountain, and Steep Tech / DH.</p>
+                </div>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_feature_attribution_heatmap.png" alt="Design-to-Performance Attribution Heatmap mapping 11 engineering levers to 15 trail outcomes">
+                    <p class="figure-caption"><strong>Engineering Lever Attribution Matrix:</strong> Shows managers and frame designers exactly which physical lever moves which customer metric (blue = positive leverage, red = trade-off): progression drives G-out support (<code>+0.92</code>), anti-squat drives pedaling efficiency (<code>+0.90</code>), Coil drives small-bump compliance (<code>+0.87</code>), and high-pivot idlers cut kickback (<code>+0.85</code>).</p>
+                </div>
+            </section>
+
+            <!-- 3. Technical Deep-Dive (For Engineers & Specialists) -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">03 / Technical Deep-Dive (Under the Hood)</span>
+                <h2>Laptop-Scale Assur-Group Synthesis &amp; Exact Solvers</h2>
+                <p>For engineers interested in how a single laptop explores novel multi-bar mechanisms without a compute cluster, the engine separates fast analytical screening (<strong>Tier 0</strong>) from full compiled Simscape Multibody verification (<strong>Tier 1 &amp; Tier 2</strong>).</p>
+
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Pipeline Stage</th>
+                                <th>Solver / Algorithm</th>
+                                <th class="num">Speed</th>
+                                <th>What It Guarantees</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tier 0: Analytical Kinematics</strong></td>
+                                <td><code>topology.solveAnalytical</code> (2D Newton-Raphson loop-closure)</td>
+                                <td class="num">~9.7 ms</td>
+                                <td>Sweeps any planar <code>M = 1</code> graph (4..8 bar, R/P joints); cross-checks Simscape within <code>0.004 mm</code> axle error and <code>0.01%</code> LR.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>REQ-MST-023 Packaging Gate</strong></td>
+                                <td><code>topology.checkBuildability</code> (2D clearance &amp; virtual-work loads)</td>
+                                <td class="num">&lt; 1 ms</td>
+                                <td>Enforces min bar length (&ge; 45 mm), tire &amp; ground clearance across 160 mm travel, peak bearing load (&le; 6x), and prunes dead parasitic dyads.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Open-Ended Graph Search</strong></td>
+                                <td><code>topology.mutateGraph</code> + MAP-Elites (32 behavioral cells)</td>
+                                <td class="num">16k / ~3 min</td>
+                                <td>Preserves Grubler mobility <code>M = 3(N-1) - 2J1 = 1</code> while growing/pruning binary Assur dyads, rewiring shock eyelets, and adding optional <code>M = 1</code> aux bump-stops.</td>
+                            </tr>
+                            <tr class="is-highlight">
+                                <td><strong>Tier 2: Multibody &amp; Atlas</strong></td>
+                                <td>Compiled Fast-Restart Simscape + SVD PCA / k-means++ / Ward</td>
+                                <td class="num">10 regimes</td>
+                                <td>Verifies 24 buildable finalists with 3-DOF MRAC rider, 2D tire contact, and Enduro MAX bearing drag; validates <code>k = 6</code> clusters (<code>ARI = 1.000</code>).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_open_synth_overview.png" alt="Open-ended Assur-group MAP-Elites archive coverage and buildable discoveries">
+                    <p class="figure-caption"><strong>Simulated Generative Archive (Seed 2028, 16,000 Evaluations):</strong> Open-ended Assur-group MAP-Elites search under strict <code>REQ-MST-023</code> packaging gates -- 6,323 buildable candidates spanning all 32/32 behavioral niches and 200 unique canonical linkage graphs, producing both the winning <strong>Buildable Watt DELTA 6-Bar</strong> and the dual-damper <strong>Open 8-Bar + Hydraulic Bump-Stop</strong>.</p>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">How the Alien 8-Bar Bump-Stop Works Mechanically</div>
+                    <p>Rather than hard-coding a progression curve, open-ended synthesis discovered an organic toggle geometry in the front auxiliary dyad: near 30% sag the auxiliary damper ratio sits near zero (<code>dc_aux/dy ~ 0.04</code>), leaving small-bump sensitivity completely untouched; past 72% wheel travel the toggle rotates through alignment and ramps sharply to <code>+0.915</code>, engaging a <code>152.7 mm</code> sealed down-tube hydraulic bump-stop for <code>2.32 m</code> flat-drop survival. Repackaging its original linear slide to an all-revolute <code>10R</code> bellcrank preserved that exact stroke curve to <code>RMSE = 0.14 mm</code> (<code>r = 0.99992</code>) while eliminating exposed mud-sensitive rails.</p>
+                </div>
+            </section>
+
+            <!-- Unified Bottom Page Navigation -->
+            <nav class="page-nav-block" aria-label="Project sections">
+                <a href="../mtb-suspension-twin.html" class="page-nav-overview">&uarr; Back to the project overview</a>
+                <div class="page-nav-grid">
+                    <a href="rider-control.html" class="page-nav-card">
+                        <span class="page-nav-dir">&larr; Previous</span>
+                        <span class="page-nav-title">Human-Bandwidth 3-DOF Rider Control</span>
+                        <span class="page-nav-part">Part 3 &middot; Rider Control</span>
+                    </a>
+                    <a href="../../#projects" class="page-nav-card page-nav-card--next">
+                        <span class="page-nav-dir">Next &rarr;</span>
+                        <span class="page-nav-title">See my other work</span>
+                        <span class="page-nav-part">All projects</span>
+                    </a>
+                </div>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-name">Alex Moroz-Smietana</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/95835795" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/Alexyms" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

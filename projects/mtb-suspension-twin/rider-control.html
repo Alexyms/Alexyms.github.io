@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human-Bandwidth 3-DOF MRAC Rider Control - Alex Moroz-Smietana</title>
+    <meta name="description" content="Simulink closed-loop architecture, Lyapunov Model Reference Adaptive Control equations, human-bandwidth Bode response, and multi-hit drop adaptation for the 3-DOF mountain bike rider controller.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/mtb-showcase.css?v=10tests">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../../" class="nav-name">AMS</a>
+            <div class="nav-links">
+                <a href="../../#projects">Projects</a>
+                <a href="../../#research">Research</a>
+                <a href="../../#about">About</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="project-hero">
+        <div class="container">
+            <a href="../mtb-suspension-twin.html" class="project-hero-back">&larr; Back to MTB Suspension Twin hub</a>
+            <div class="status-row">
+                <span class="status-pill"><span class="status-dot"></span>PILLAR 03 &middot; ADAPTIVE CONTROL &amp; BIOMECHANICS</span>
+            </div>
+            <h1 class="project-hero-title">Human-Bandwidth 3-DOF MRAC Rider Control</h1>
+            <p class="project-hero-summary">A mountain bike rider is 85% of the system mass and is not a rigid lump bolted to the frame. Building a physically plausible adaptive rider controller turned out to be just as decisive for realistic suspension design as the linkage itself.</p>
+            <div class="project-metrics-bar">
+                <div class="metric">
+                    <span class="metric-value">3-DOF</span>
+                    <span class="metric-label">Heave + Pitch + Fore-Aft</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">6-State</span>
+                    <span class="metric-label">Lyapunov MRAC</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">~1.0 Hz</span>
+                    <span class="metric-label">Human Sensory Bandwidth</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">1.0 m</span>
+                    <span class="metric-label">Terrain Lookahead Preview</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="project-body hub-wide">
+        <div class="container">
+
+            <!-- 1. Authentic Simulink Closed-Loop Control Block Diagram -->
+            <section class="project-section">
+                <span class="section-eyebrow">01 / Closed-Loop Simulink Architecture</span>
+                <h2>The Real Control System: Simulink / Simscape Block Diagram</h2>
+                <p>When we ran our first roll-off drops with a rigid 1-DOF ballast rider, the bike nose-dived like an old ragdoll video game. Worse, our first fast-bandwidth 3-DOF controller reacted at <code>4.5 Hz</code> and artificially pumped out 90 RPM pedal bob faster than human muscles can move. The diagram below mirrors the exact programmatic Simulink signal loop wired inside <code>src/+dynamics/buildModel.m</code> and <code>src/+rider/mracLaw.m</code>.</p>
+
+                <div class="sysml-svg-wrap">
+                    <svg viewBox="0 0 960 400" role="img" aria-label="Simulink closed-loop control block diagram for the 3-DOF human-bandwidth Lyapunov MRAC rider controller and Simscape Multibody bike plant">
+                        <defs>
+                            <marker id="sl-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#2B5C3A"/>
+                            </marker>
+                            <marker id="sl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#2272B2"/>
+                            </marker>
+                            <marker id="sl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#C48418"/>
+                            </marker>
+                            <marker id="sl-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#8A42B8"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Subtle Simulink Subsystem Bounding Boxes -->
+                        <rect x="20" y="20" width="220" height="196" rx="8" fill="rgba(34,114,178,0.05)" stroke="#2272B2" stroke-width="1.2" stroke-dasharray="5 3"/>
+                        <text x="32" y="38" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="#2272B2">SENSORY &amp; PREVIEW FRONT-END</text>
+
+                        <rect x="272" y="20" width="386" height="270" rx="8" fill="rgba(43,92,58,0.06)" stroke="#2B5C3A" stroke-width="1.4" stroke-dasharray="5 3"/>
+                        <text x="284" y="38" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="#2B5C3A">SIMULINK MATLAB FUNCTION // rider.mracLaw (6-STATE CONTINUOUS)</text>
+
+                        <rect x="692" y="20" width="248" height="270" rx="8" fill="rgba(196,132,24,0.06)" stroke="#C48418" stroke-width="1.4" stroke-dasharray="5 3"/>
+                        <text x="704" y="38" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="#C48418">SIMSCAPE MULTIBODY PLANT</text>
+
+                        <!-- Block 1: Terrain Lookahead Preview + Latency -->
+                        <rect x="36" y="54" width="188" height="62" rx="5" fill="var(--bg-primary)" stroke="#2272B2" stroke-width="1.4"/>
+                        <text x="130" y="74" text-anchor="middle" font-family="var(--font-display)" font-size="11" font-weight="600" fill="var(--text-primary)">Terrain Preview (1.0 m)</text>
+                        <text x="130" y="90" text-anchor="middle" font-family="var(--font-mono)" font-size="9.2" fill="var(--text-secondary)">d_prev, r_prev, slope</text>
+                        <text x="130" y="105" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" fill="#2272B2">+ Variable Time Delay (80 ms)</text>
+
+                        <!-- Block 2: Human Sensory Low-Pass Filter (~1.0 Hz) -->
+                        <rect x="36" y="136" width="188" height="64" rx="5" fill="var(--bg-primary)" stroke="#2272B2" stroke-width="1.4"/>
+                        <text x="130" y="156" text-anchor="middle" font-family="var(--font-display)" font-size="11" font-weight="600" fill="var(--text-primary)">Human Sensory Filter</text>
+                        <text x="130" y="173" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="#2272B2">H(s) = w_c / (s + w_c)</text>
+                        <text x="130" y="189" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" fill="var(--text-secondary)">f_c ~ 1.0 Hz (-10 dB @ 3 Hz)</text>
+
+                        <!-- Block 3: Reference Pitch Model G_m(s) -->
+                        <rect x="290" y="54" width="166" height="68" rx="5" fill="var(--bg-primary)" stroke="#2B5C3A" stroke-width="1.4"/>
+                        <text x="373" y="74" text-anchor="middle" font-family="var(--font-display)" font-size="11" font-weight="600" fill="var(--text-primary)">Reference Model G_m(s)</text>
+                        <text x="373" y="91" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" fill="#2B5C3A">w_m^2 / (s^2 + 2z w_m s + w_m^2)</text>
+                        <text x="373" y="108" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" fill="var(--text-secondary)">states: theta_m, thetaDot_m</text>
+
+                        <!-- Block 4: Momentum-Vector & Wheel-Grip Balance -->
+                        <rect x="290" y="138" width="166" height="66" rx="5" fill="var(--bg-primary)" stroke="#2B5C3A" stroke-width="1.4"/>
+                        <text x="373" y="158" text-anchor="middle" font-family="var(--font-display)" font-size="11" font-weight="600" fill="var(--text-primary)">Balance &amp; Grip Target</text>
+                        <text x="373" y="175" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--text-secondary)">x_bal = -k_b h (a_x / g_n)</text>
+                        <text x="373" y="191" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--text-secondary)">x_grip = -k_g w (f_F - f*)</text>
+
+                        <!-- Block 5: 6-State Integrator Bank + Lyapunov Update -->
+                        <rect x="290" y="218" width="166" height="58" rx="5" fill="var(--bg-primary)" stroke="#8A42B8" stroke-width="1.5"/>
+                        <text x="373" y="238" text-anchor="middle" font-family="var(--font-display)" font-size="11" font-weight="600" fill="var(--text-primary)">Lyapunov Gain Update</text>
+                        <text x="373" y="254" text-anchor="middle" font-family="var(--font-mono)" font-size="9.2" fill="#8A42B8">[1/s] thKp, thKd, thKx, thCz</text>
+                        <text x="373" y="268" text-anchor="middle" font-family="var(--font-mono)" font-size="8.4" fill="var(--text-secondary)">Deadzone + sigma-leakage</text>
+
+                        <!-- Block 6: Hill Muscle Actuator & Impedance Law -->
+                        <rect x="484" y="88" width="150" height="146" rx="5" fill="var(--bg-primary)" stroke="#2B5C3A" stroke-width="1.8"/>
+                        <text x="559" y="112" text-anchor="middle" font-family="var(--font-display)" font-size="11" font-weight="600" fill="var(--text-primary)">Limb &amp; Hip Actuators</text>
+                        <text x="559" y="131" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--text-secondary)">Passive viscoelastic</text>
+                        <text x="559" y="146" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--text-secondary)">+ Adapted Skyhook</text>
+                        <text x="559" y="161" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--text-secondary)">+ Pitch Couple (arms/legs)</text>
+                        <line x1="498" y1="173" x2="620" y2="173" stroke="var(--border)"/>
+                        <text x="559" y="191" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" font-weight="600" fill="#2B5C3A">Hill Speed Limit</text>
+                        <text x="559" y="207" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" fill="var(--text-secondary)">1 - (v_con / v_max)^2</text>
+                        <text x="559" y="222" text-anchor="middle" font-family="var(--font-mono)" font-size="8.4" fill="var(--text-tertiary)">Saturated +/- F_max</text>
+
+                        <!-- Block 7: Simscape Multibody 2-Wheel Plant -->
+                        <rect x="708" y="64" width="216" height="202" rx="6" fill="var(--bg-primary)" stroke="#C48418" stroke-width="1.8"/>
+                        <text x="816" y="88" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="600" fill="var(--text-primary)">2-Wheel Bike + 3-DOF Rider</text>
+                        <text x="816" y="109" text-anchor="middle" font-family="var(--font-mono)" font-size="9.2" fill="#C48418">J_rider_heave, pitch, foreaft</text>
+                        <text x="816" y="128" text-anchor="middle" font-family="var(--font-display)" font-size="10.2" fill="var(--text-secondary)">Free-Surge 3-DOF Chassis</text>
+                        <text x="816" y="146" text-anchor="middle" font-family="var(--font-display)" font-size="10.2" fill="var(--text-secondary)">4..8-Bar Linkage + Idler</text>
+                        <text x="816" y="164" text-anchor="middle" font-family="var(--font-display)" font-size="10.2" fill="var(--text-secondary)">Air/Coil Shock + Aux Damper</text>
+                        <text x="816" y="182" text-anchor="middle" font-family="var(--font-display)" font-size="10.2" fill="var(--text-secondary)">2D Wheel-Radius Tire Contact</text>
+                        <text x="816" y="200" text-anchor="middle" font-family="var(--font-display)" font-size="10.2" fill="var(--text-secondary)">Cartridge Pivot Bearing Bank</text>
+                        <line x1="724" y1="216" x2="908" y2="216" stroke="var(--border)"/>
+                        <text x="816" y="236" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--accent)">Outputs: pitch, a_felt, F_nF, F_nR</text>
+                        <text x="816" y="252" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" fill="var(--text-tertiary)">travel, kickback, muscleWork_J</text>
+
+                        <!-- Clean Orthogonal Signal Wiring (ZERO crossings through any box!) -->
+                        <!-- Preview -> Reference Model -->
+                        <line x1="224" y1="84" x2="287" y2="84" stroke="#2272B2" stroke-width="1.8" marker-end="url(#sl-b)"/>
+                        <!-- Sensory Filter -> Balance & Grip -->
+                        <line x1="224" y1="168" x2="287" y2="168" stroke="#2272B2" stroke-width="1.8" marker-end="url(#sl-b)"/>
+                        <!-- Reference Model -> Actuators -->
+                        <path d="M456,88 L470,88 L470,122 L483,122" stroke="#2B5C3A" stroke-width="1.6" fill="none" marker-end="url(#sl-g)"/>
+                        <!-- Balance & Grip -> Actuators -->
+                        <line x1="456" y1="170" x2="483" y2="170" stroke="#2B5C3A" stroke-width="1.6" marker-end="url(#sl-g)"/>
+                        <!-- Lyapunov Gains -> Actuators -->
+                        <path d="M456,247 L470,247 L470,206 L483,206" stroke="#8A42B8" stroke-width="1.6" fill="none" marker-end="url(#sl-p)"/>
+                        <!-- Actuators -> Simscape Plant (F_hand, F_foot, F_foreAft) -->
+                        <line x1="634" y1="161" x2="705" y2="161" stroke="#2B5C3A" stroke-width="2.2" marker-end="url(#sl-g)"/>
+                        <text x="669" y="143" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="600" fill="#2B5C3A">F_arm, F_leg</text>
+                        <text x="669" y="154" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="600" fill="#2B5C3A">F_hip</text>
+
+                        <!-- Clean Bottom Feedback Bus from Plant back to Sensory Filter & Lyapunov Update -->
+                        <path d="M816,266 L816,356 L130,356 L130,203" stroke="#C48418" stroke-width="1.8" fill="none" marker-end="url(#sl-a)"/>
+                        <path d="M373,356 L373,279" stroke="#8A42B8" stroke-width="1.6" fill="none" marker-end="url(#sl-p)"/>
+                        <rect x="392" y="344" width="442" height="22" rx="11" fill="var(--bg-primary)" stroke="#C48418" stroke-width="1.2"/>
+                        <text x="613" y="359" text-anchor="middle" font-family="var(--font-mono)" font-size="9.0" font-weight="600" fill="#C48418">STATE FEEDBACK BUS: theta, thetaDot, a_feltX, F_nF, F_nR, v_torso</text>
+                    </svg>
+                    <p class="figure-caption"><strong>Closed-Loop Simulink Control Architecture:</strong> Mirrors the exact programmatic signal routing in <code>src/+dynamics/buildModel.m</code> and <code>src/+rider/mracLaw.m</code> -- combining 1.0 m terrain preview, ~1.0 Hz human sensory filtering, momentum/grip balancing, Hill muscle speed limits, and 6-state continuous Lyapunov MRAC adaptation.</p>
+                </div>
+            </section>
+
+            <!-- 2. Highlighted Control System Equations -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">02 / Control Laws &amp; Biomechanics</span>
+                <h2>Inside <code>rider.mracLaw.m</code>: Exact Control Equations</h2>
+
+                <div class="eq-grid">
+                    <!-- Control Eq 1: Fore-Aft Balance & Grip -->
+                    <div class="eq-card">
+                        <div class="eq-card-header">
+                            <span class="eq-card-title">1. Unified Fore-Aft Hip Stance Command (x<sub>cmd</sub>)</span>
+                            <span class="eq-card-tag">Lookahead + Momentum Alignment + Tire Grip Trim</span>
+                        </div>
+                        <div class="eq-formula">
+                            <div class="eq-row">
+                                <span class="k-math" data-tex="x_{\text{cmd}} \;=">x_cmd =</span>
+                                <span class="eq-term eq-term--blue"><span class="k-math" data-tex="-g_{K_x}\bigl(k_{\text{drop}}\,d_{\text{prev}} + k_{\text{rise}}\,r_{\text{prev}}\bigr)">-g_Kx (k_drop d_prev + k_rise r_prev)</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--green"><span class="k-math" data-tex="g_{K_x}\bigl(0.32\,e_P + 0.06\,\dot{e}_P\bigr)">g_Kx (0.32 e_P + 0.06 eDot_P)</span></span>
+                            </div>
+                            <div class="eq-row eq-row--indent">
+                                <span class="eq-term eq-term--amber"><span class="k-math" data-tex="-\,k_{\text{bal}}\,h\,\dfrac{a_{\text{felt},x}}{g_n}">- k_bal h (a_felt,x / g_n)</span></span>
+                                <span class="eq-term eq-term--purple"><span class="k-math" data-tex="-\,k_{\text{grip}}\,w_{\text{both}}\!\left(\dfrac{F_f}{F_f + F_r} - f^*\right)">- k_grip w_both (F_f / (F_f + F_r) - f*)</span></span>
+                            </div>
+                        </div>
+                        <div class="eq-legend-grid">
+                            <div class="eq-legend-item eq-legend-item--blue">
+                                <strong>1.0 m Lookahead Preview</strong>
+                                Shifts rider rearward before drop lips (manual stance) and before 120 mm square-edge rises to unweight the front wheel proactively.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--green">
+                                <strong>Adapted Pitch Feedback</strong>
+                                Tracks the 2nd-order reference pitch model G<sub>m</sub>(s) with online adapted gain g<sub>Kx</sub>.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--amber">
+                                <strong>Momentum-Vector Alignment</strong>
+                                Shifts weight rearward under steep braking deceleration (-10 / -18 deg) and forward on +8 deg climbs to point the gravito-inertial vector through the balance center.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--purple">
+                                <strong>Both-Wheels-Grounded Grip Trim</strong>
+                                Fine-tunes front/rear tire load split toward f<sup>*</sup> only when both tires are planted (smoothly disabled off drop lips via w<sub>both</sub>).
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Control Eq 2: Hill Muscle Velocity Limit & Lyapunov Update -->
+                    <div class="eq-card">
+                        <div class="eq-card-header">
+                            <span class="eq-card-title">2. Hill Muscle Speed Limit &amp; Lyapunov Adaptive Update Law</span>
+                            <span class="eq-card-tag">Guarantees Realistic Human Speed &amp; Bounded Stability</span>
+                        </div>
+                        <div class="eq-formula">
+                            <div class="eq-row">
+                                <span class="eq-row-tag">Hill Limit</span>
+                                <span class="k-math" data-tex="F_{x,\text{act}} \;=\; F_{x,\text{raw}} \cdot">F_x,act = F_x,raw *</span>
+                                <span class="eq-term eq-term--amber"><span class="k-math" data-tex="\operatorname{clamp}\!\left(1 - \left(\dfrac{v_{\text{con}}}{v_{\max,\text{hip}}}\right)^{\!2},\; 0,\; 1\right)">clamp(1 - (v_con / v_max,hip)^2, 0, 1)</span></span>
+                            </div>
+                            <div class="eq-row">
+                                <span class="eq-row-tag">Lyapunov Law</span>
+                                <span class="k-math" data-tex="\dot{\theta}_{K_p} \;=\; \operatorname{Proj}_{[0.4,\,3.0]}\!\Biggl(">thetaDot_Kp = Proj_[0.4, 3.0](</span>
+                                <span class="eq-term eq-term--purple"><span class="k-math" data-tex="\dfrac{\gamma_p\,s_{\text{dz}}\,e_P}{1 + \|\boldsymbol{\varphi}\|^2}">gamma_p s_dz e_P / (1 + ||phi||^2)</span></span>
+                                <span class="k-math" data-tex="-">-</span>
+                                <span class="eq-term eq-term--red"><span class="k-math" data-tex="\sigma\bigl(\theta_{K_p} - 1\bigr)">sigma(theta_Kp - 1)</span></span>
+                                <span class="k-math" data-tex="\Biggr)">)</span>
+                            </div>
+                        </div>
+                        <div class="eq-legend-grid">
+                            <div class="eq-legend-item eq-legend-item--amber">
+                                <strong>C1 Hill Force-Velocity Curve</strong>
+                                Delivers 100% eccentric bracing force when resisting an impact, while smoothly capping active concentric hip shift speed at realistic human neuromuscular limits.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--purple">
+                                <strong>Normalized Deadzone Lyapunov Law</strong>
+                                Sliding error s<sub>P</sub> = e&#775;<sub>P</sub> + 4 e<sub>P</sub> gated by a +/-0.06 rad/s deadzone learns stiffness online across repeated impacts with zero drift on flat ground.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--red">
+                                <strong>Sigma-Modification Leakage</strong>
+                                Gently pulls adapted gains back toward baseline (1.0) between trail features, guaranteeing boundedness across abrupt Air/Coil shock swaps without per-bike retuning.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Control System Bode & Multi-Hit Drop Adaptation Plots -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">03 / Frequency Response &amp; Online Adaptation</span>
+                <h2>Human-Bandwidth Bode Plot &amp; Multi-Hit Drop Learning</h2>
+                <p>Two classic control-system plots prove why the rider model behaves like a human athlete rather than a superhuman robot: the <strong>Bode plot (left)</strong> shows our ~1.0 Hz sensory filter attenuating 3.0 Hz (90 RPM) pedaling pulses by <code>-10.0 dB</code> while preserving full authority on slopes and braking; the <strong>time-domain step/drop plot (right)</strong> shows Lyapunov MRAC adapting <code>theta_Kp</code> from <code>1.0 -> 1.75</code> after Drop #1 to cut nose-dive pitch by more than half on Drop #2.</p>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_mrac_bode_and_step.png" alt="Left: Human-bandwidth 1.0 Hz sensory filter Bode plot vs 4.5 Hz unfiltered controller; Right: Multi-hit drop pitch tracking and online Lyapunov theta_Kp adaptation">
+                    <p class="figure-caption"><strong>Control System Frequency &amp; Time Response:</strong> Left -- Bode magnitude showing exact -10.0 dB attenuation at 3.0 Hz (90 RPM pedal cadence) so the rider cannot artificially absorb pedal bob. Right -- Exact integration of <code>rider.mracLaw</code> across two consecutive drops showing passive nose-dive vs. MRAC tracking and online gain adaptation.</p>
+                </div>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_suspension_bode.png" alt="Suspension frequency response Bode plot showing frequency handoff from 1 Hz rider to 2-20 Hz suspension">
+                    <p class="figure-caption"><strong>Control-to-Suspension Frequency Handoff (0.3 - 30 Hz):</strong> The ~1.0 Hz rider actively manages low-frequency climbs, braking, and drop posture (left of 1.5 Hz), handing <code>2-8 Hz</code> rock gardens and <code>8-20 Hz</code> wheel-hop chatter cleanly over to the rear suspension linkage, shock valving, and pneumatic tire.</p>
+                </div>
+            </section>
+
+            <!-- 4. Verified Simscape Telemetry Keyframes -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">04 / Verified Multibody Telemetry</span>
+                <h2>Active Rider Balancing in Action (SC-8 Steep Braking)</h2>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/anim_open_sc8_braking_keyframes.png" alt="Keyframe strip showing the 3-DOF MRAC rider leaning back during a steep braking rock descent">
+                    <p class="figure-caption"><strong>Direct Simscape Telemetry Keyframes (SC-8, -10 deg Steep Braking Chatter):</strong> The 3-DOF MRAC rider shifts rearward to balance braking deceleration while arms and legs independently absorb rock impacts. Visual key: dark charcoal tires = ground contact; amber-orange tires = brief airborne/unweighted micro-skips; amber shock = active compression (flashes crimson on bottom-out).</p>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">Control-Structure Coupling Insight</div>
+                    <p>Because the rider has independent mass and momentum on a free-surge chassis, a harsh bike forces the adaptive controller to burn measurable mechanical muscle work (<code>riderMuscleWork_J</code>) and larger fore-aft corrections just to hold balance -- exposing chassis pitch instability that fixed-mass bench tests miss completely.</p>
+                </div>
+
+                <div class="callout" style="margin-top:var(--space-lg);">
+                    <div class="callout-title">Where This Model Breaks Down: Jump-Lip Buck (SC-10 Tabletop)</div>
+                    <p>Watch Chapter 04 (<code>SC-10</code>) in the Dynamic Test Reel and you will see the rider get bucked steeply nose-down off the 19.5 deg jump lip before catching the downslope. That behavior is physically authentic: during the ~0.11 s window after the front wheel leaves a curved takeoff lip while the rear wheel is still pressed into the transition, rear shock rebound injects a nose-down angular impulse faster than a ~1.0 Hz human reactive loop can cancel. Because every bike must hold one locked damper tune across all 10 regimes, slowing rear rebound just to calm jump buck would cause packing across consecutive roots and drops (<code>SC-3</code>, <code>SC-8</code>, <code>SC-11</code>, <code>SC-14</code>). Solving it cleanly requires a <strong>feedforward curvature-triggered takeoff primitive</strong> (detecting positive lip curvature <code>d^2z/dx^2 &gt; 0</code> via lookahead to pre-load evenly and unweight the pedals before rear-wheel departure).</p>
+                </div>
+            </section>
+
+            <!-- Unified Bottom Page Navigation -->
+            <nav class="page-nav-block" aria-label="Project sections">
+                <a href="../mtb-suspension-twin.html" class="page-nav-overview">&uarr; Back to the project overview</a>
+                <div class="page-nav-grid">
+                    <a href="physics-digital-twin.html" class="page-nav-card">
+                        <span class="page-nav-dir">&larr; Previous</span>
+                        <span class="page-nav-title">Simscape Physics Digital Twin</span>
+                        <span class="page-nav-part">Part 2 &middot; Physics Twin</span>
+                    </a>
+                    <a href="generative-design.html" class="page-nav-card page-nav-card--next">
+                        <span class="page-nav-dir">Next &rarr;</span>
+                        <span class="page-nav-title">Generative Synthesis &amp; Cluster Atlas</span>
+                        <span class="page-nav-part">Part 4 &middot; Generative Design</span>
+                    </a>
+                </div>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-name">Alex Moroz-Smietana</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/95835795" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/Alexyms" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        (function () {
+            function renderAllMath() {
+                if (!window.katex) return;
+                document.querySelectorAll(".k-math[data-tex]").forEach(function (el) {
+                    window.katex.render(el.getAttribute("data-tex"), el, {
+                        throwOnError: false,
+                        displayMode: false
+                    });
+                });
+            }
+            if (document.readyState === "complete") { renderAllMath(); }
+            else { window.addEventListener("load", renderAllMath); }
+        })();
+    </script>
+</body>
+</html>

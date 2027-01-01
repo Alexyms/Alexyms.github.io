@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTB Suspension Architecture - Alex Moroz-Smietana</title>
+    <meta name="description" content="An interactive offline SysML v2 system model linking bike-design decisions, nine modular software blocks, 22 hard requirements, 27 written contracts, and 37 verification cases.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/mtb-showcase.css?v=sysml2">
+</head>
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../../" class="nav-name">AMS</a>
+            <div class="nav-links">
+                <a href="../../#projects">Projects</a>
+                <a href="../../#research">Research</a>
+                <a href="../../#about">About</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="project-hero project-hero--compact">
+        <div class="container">
+            <a href="../mtb-suspension-twin.html" class="project-hero-back">&larr; Project overview</a>
+            <nav class="parts-subnav" aria-label="Parts">
+                <a href="../mtb-suspension-twin.html">Overview</a>
+                <a href="sysml-architecture.html" class="on" aria-current="page">Architecture</a>
+                <a href="physics-digital-twin.html">Physics Twin</a>
+                <a href="rider-control.html">Rider Control</a>
+                <a href="generative-design.html">Generative Design</a>
+            </nav>
+            <h1 class="project-hero-title">How the system was designed, verified and kept honest</h1>
+            <p class="project-hero-summary">An offline SysML v2 system model ties every suspension design decision to the exact MATLAB and Simscape software behind it and the automated tests that guard it. The same architecture lets a laptop screen 38,000 novel linkages in milliseconds while holding full multibody accuracy.</p>
+        </div>
+    </header>
+
+    <main class="project-body hub-wide">
+        <div class="container">
+
+            <!-- 1. Clickable Function Flow Diagram (Generated from OMG SysML v2 AST) -->
+            <section class="project-section">
+                <h2>What the system does</h2>
+                <p>I started from what a suspension engineer or product manager needs to decide and worked backward. Nine modular functions came out of it, written in SysML v2 -- a plain-text language for describing systems -- and validated strictly offline against the official OMG kernel (<code>8,776</code> AST elements, hash <code>dcae5d06b7fa9e71</code>, zero external server publishing). Every box below, its description, its contracts, and its tests are generated directly from those model files, not drawn by hand.</p>
+
+                <div class="arch-panel arch-scroll">
+                    <svg class="fn-svg" viewBox="0 0 1040 420" role="img" aria-label="The nine system functions and what flows between them">
+                        <defs>
+                            <marker id="mtb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                                <path d="M0 0L10 5L0 10z" fill="var(--text-tertiary)"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Orthogonal main flow arrows (clean zero-crossing corridors) -->
+                        <!-- Layer 0 (inputs) -> horizontal collector y=126 -> Layer 1 solvers -->
+                        <path class="fn-arrow" d="M120 100 V126 H520 V156" marker-end="url(#mtb-ah)"/>
+                        <path class="fn-arrow" d="M120 126 H196 V156" marker-end="url(#mtb-ah)"/>
+                        <path class="fn-arrow" d="M380 100 V126 H844 V156" marker-end="url(#mtb-ah)"/>
+                        <path class="fn-arrow" d="M640 100 V126"/>
+                        <path class="fn-arrow" d="M900 100 V126 H520"/>
+
+                        <!-- Lateral Kinematics -> Dynamics -->
+                        <path class="fn-arrow" d="M332 200 H382" marker-end="url(#mtb-ah)"/>
+
+                        <!-- Layer 1 -> collector y=274 -> Layer 2 (Search & Viz) -->
+                        <path class="fn-arrow" d="M196 244 V274 H310 V308" marker-end="url(#mtb-ah)"/>
+                        <path class="fn-arrow" d="M520 244 V274 H740 V308" marker-end="url(#mtb-ah)"/>
+                        <path class="fn-arrow" d="M844 244 V274 H310"/>
+
+                        <!-- Search -> Viz -->
+                        <path class="fn-arrow" d="M498 352 H564" marker-end="url(#mtb-ah)"/>
+
+                        <!-- Row 1: Four Declarative Inputs & Force-Law Services (y=16..100) -->
+                        <g data-f="linkage" tabindex="0" role="button">
+                            <rect class="fn-box" x="14" y="16" width="212" height="84" rx="6"/>
+                            <text class="fn-title" x="28" y="45">Define the bike</text>
+                            <text class="fn-sub" x="28" y="66">pivots, bars, mass, idler</text>
+                            <text class="fn-sub" x="28" y="83">validated JSON to SI</text>
+                        </g>
+
+                        <g data-f="shock" tabindex="0" role="button">
+                            <rect class="fn-box" x="274" y="16" width="212" height="84" rx="6"/>
+                            <text class="fn-title" x="288" y="45">Model the shock</text>
+                            <text class="fn-sub" x="288" y="66">air or coil, seals, bump stops</text>
+                            <text class="fn-sub" x="288" y="83">matched to 30% static sag</text>
+                        </g>
+
+                        <g data-f="rider" tabindex="0" role="button">
+                            <rect class="fn-box" x="534" y="16" width="212" height="84" rx="6"/>
+                            <text class="fn-title" x="548" y="45">Control the rider</text>
+                            <text class="fn-sub" x="548" y="66">3-DOF balance, ~1 Hz speed</text>
+                            <text class="fn-sub" x="548" y="83">1.0 m preview + MRAC</text>
+                        </g>
+
+                        <g data-f="terrain" tabindex="0" role="button">
+                            <rect class="fn-box" x="794" y="16" width="232" height="84" rx="6"/>
+                            <text class="fn-title" x="808" y="45">Generate the trails</text>
+                            <text class="fn-sub" x="808" y="66">10 seeded regimes, curbs to drops</text>
+                            <text class="fn-sub" x="808" y="83">identical ground for every bike</text>
+                        </g>
+
+                        <!-- Row 2: Three Isolated Physics & Screening Solvers (y=158..244) -->
+                        <g data-f="kinematics" tabindex="0" role="button">
+                            <rect class="fn-box" x="60" y="158" width="272" height="86" rx="6"/>
+                            <text class="fn-title" x="76" y="187">Sweep the linkage</text>
+                            <text class="fn-sub" x="76" y="208">Simscape fit &lt; 0.01 mm, leverage,</text>
+                            <text class="fn-sub" x="76" y="225">anti-squat, anti-rise, kickback</text>
+                        </g>
+
+                        <g data-f="dynamics" tabindex="0" role="button">
+                            <rect class="fn-box" x="384" y="158" width="272" height="86" rx="6"/>
+                            <text class="fn-title" x="400" y="187">Simulate the ride</text>
+                            <text class="fn-sub" x="400" y="208">free momentum, 2D tire contact,</text>
+                            <text class="fn-sub" x="400" y="225">bearing drag, drop-rig limits</text>
+                        </g>
+
+                        <g data-f="topology" tabindex="0" role="button">
+                            <rect class="fn-box" x="708" y="158" width="272" height="86" rx="6"/>
+                            <text class="fn-title" x="724" y="187">Invent new layouts</text>
+                            <text class="fn-sub" x="724" y="208">~9 ms Newton solver, 4..8-bar</text>
+                            <text class="fn-sub" x="724" y="225">Assur mutations + packaging gates</text>
+                        </g>
+
+                        <!-- Row 3: Decision Engine (Key Goal) & Visual Reporting (y=310..396) -->
+                        <g data-f="search" tabindex="0" role="button">
+                            <rect class="fn-box key-f" x="122" y="310" width="376" height="86" rx="6"/>
+                            <text class="fn-title inv" x="138" y="339">Find the winners</text>
+                            <text class="fn-sub inv" x="138" y="360">MAP-Elites generative search, 10-regime trail</text>
+                            <text class="fn-sub inv" x="138" y="377">showdown, PCA + Ward Cluster Atlas</text>
+                        </g>
+
+                        <g data-f="viz" tabindex="0" role="button">
+                            <rect class="fn-box" x="566" y="310" width="352" height="86" rx="6"/>
+                            <text class="fn-title" x="582" y="339">Plot and animate</text>
+                            <text class="fn-sub" x="582" y="360">regenerable 6-panel datasheets, cluster biplots,</text>
+                            <text class="fn-sub" x="582" y="377">and 10-test VideoWriter MP4 animations</text>
+                        </g>
+                    </svg>
+                </div>
+                <p class="arch-cap"><strong>Click any function</strong> to open it. Everything below is read straight from the SysML v2 OMG AST: its model description, which upstream functions feed it (dashed orange border), the MATLAB files behind it, what it must do, and how many verification cases check it.</p>
+                <div id="fx" class="arch-panel"></div>
+            </section>
+
+            <!-- 2. Interactive SysML v2 Requirement -> Satisfy / Verify / Derive Diagram -->
+            <section class="project-section section-divided">
+                <h2>From a requirement to its tests</h2>
+                <p>The model holds <strong>22 hard requirements</strong> (<code>REQ-MST-001</code> through <code>REQ-MST-031</code>) traced back to 4 stakeholder needs and bound to <strong>37 verification cases</strong> (31 passing automated tests/inspections, 1 partial published-curve calibration, and 5 future external lab/CAD validations). These six show how it hangs together in SysML's own notation: the requirement sits in the middle, the software that satisfies it sits on the left, the tests that verify it sit on the right, and the stakeholder needs it came from sit below.</p>
+
+                <div class="arch-seg" id="rqb" role="group" aria-label="Select requirement"></div>
+                <div class="arch-panel arch-scroll" id="rq"></div>
+
+                <details class="arch-src">
+                    <summary>See how the model writes buildability and its test (REQ-MST-023 / DT-19)</summary>
+                    <pre id="sysml-src-pre"></pre>
+                    <p class="arch-cap">Extracted directly from <code>System-model/05_requirements.sysml</code> and <code>06_verification.sysml</code>. A local offline check (<code>sysml.ps1 views --check</code>) reads these lines and fails the build if any requirement has nothing satisfying it, nothing testing it, or a failing verification result.</p>
+                </details>
+            </section>
+
+            <!-- 3. Interactive Parts & Connections Network + Expandable N2 DSM Matrix -->
+            <section class="project-section section-divided">
+                <h2>The parts and their connections</h2>
+                <p>Rather than mirroring every source file one-to-one, the architecture groups all <strong>55 MATLAB source files</strong> into <strong>9 isolated MOSA subsystems</strong> connected by <strong>27 written interface contracts</strong>. Click any module below to highlight what it needs (blue) and what it feeds (orange). Because internal refactors stay behind those contracts, rewriting a solver does not break the rest of the system.</p>
+
+                <div class="arch-panel arch-scroll">
+                    <div id="net"></div>
+                </div>
+                <p class="arch-cap" id="nett"></p>
+
+                <details class="arch-src">
+                    <summary>See the same 27 contracts as an interactive N2 matrix</summary>
+                    <p class="arch-cap" style="margin-bottom:0.8rem;">Each mark is one subsystem handing typed data to another -- read along the row (provider) and down to the column (consumer). Point at or click any square to read the exact contract written in <code>02_interfaces.sysml</code>. Notice the empty cell between <strong>Simulate the ride</strong> and <strong>Invent new layouts</strong>: zero direct imports cross that wall.</p>
+                    <div class="arch-panel">
+                        <div class="dsm-w">
+                            <div id="dsm"></div>
+                            <div>
+                                <div class="dsm-key" id="dsmk"></div>
+                                <p class="arch-cap" id="dsmt">Point at or click any colored square to see which written SysML v2 contract passes between those two modules.</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <p style="margin-top:1.25rem;">This map is also how every code change is scoped: before editing a module, the model names every downstream consumer, every requirement it carries, and every MATLAB test suite that must pass again. Static reconciliation verifies zero undeclared cross-module calls across all 55 files.</p>
+            </section>
+
+            <!-- 4. Performance Speedup Through Architecture -->
+            <section class="project-section section-divided">
+                <h2>From 2.3 seconds to 9.7 milliseconds</h2>
+                <p>Compiling and sweeping one linkage in Simscape Multibody takes 2.3 seconds, and running a full 10-trail dynamic battery takes roughly 28 seconds. Exploring 38,000 generative candidates that way would have taken days on a laptop. Keeping the geometry contract identical across tiers let us insert a closed-form 2D Newton-Raphson solver right in front of Simscape without giving up an inch of physical trust.</p>
+
+                <div class="arch-panel">
+                    <h3 style="margin:0 0 0.15rem;">Time to evaluate one candidate linkage</h3>
+                    <p class="arch-sub">Laptop CPU, 65 travel stations, full packaging and bearing-load check (Tier 0) vs. Simscape Multibody</p>
+                    <div class="arch-scroll">
+                        <svg class="arch-chart" viewBox="0 0 960 148" role="img" aria-label="Evaluation time comparison across Tier 2 Simscape dynamics, Tier 1 Simscape kinematics, and Tier 0 analytical solver">
+                            <text class="ct" x="242" y="28" text-anchor="end">Tier 2: 10-trail Simscape battery</text>
+                            <rect class="br" x="254" y="8" width="600" height="30" rx="3"/>
+                            <text class="cb" x="864" y="28">~28 s</text>
+
+                            <text class="ct" x="242" y="76" text-anchor="end">Tier 1: Simscape kinematic sweep</text>
+                            <rect class="br acc" x="254" y="56" width="52" height="30" rx="3"/>
+                            <text class="cb" x="316" y="76">2.3 s</text>
+
+                            <text class="ct" x="242" y="124" text-anchor="end">Tier 0: Analytical Newton + gates</text>
+                            <rect class="br hi" x="254" y="104" width="10" height="30" rx="3"/>
+                            <text class="cb" x="274" y="124">9.7 ms (~240x faster)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="arch-three">
+                    <div class="arch-panel">
+                        <h3>Screen fast, verify slow</h3>
+                        <p>Tier 0 rejects 99% of impossible or tire-rubbing layouts in milliseconds. Only the buildable niche champions enter full Simscape kinematic and 10-trail dynamic verification.</p>
+                    </div>
+                    <div class="arch-panel">
+                        <h3>Never trade accuracy for speed</h3>
+                        <p>Every promoted discovery must agree with Simscape to within 0.05 mm rear travel and 0.2% leverage ratio before scoring (measured max error across 21 champions: 0.004 mm).</p>
+                    </div>
+                    <div class="arch-panel">
+                        <h3>One compiled model, ten trails</h3>
+                        <p>Because shock force laws sit behind a runtime contract (ADR-003), Simulink Fast Restart swaps Air and Coil shocks and runs all six flat trails without recompiling the plant.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. What 29 Independent Audits Changed -->
+            <section class="project-section section-divided">
+                <h2>What 29 independent audits changed</h2>
+                <p>Every major milestone went through an adversarial review in a fresh context window tasked with breaking the work, not approving it (<code>CR-01</code> through <code>CR-29</code>). Here are five concrete flaws those audits caught before they reached the final results.</p>
+
+                <table class="arch-dtab">
+                    <thead>
+                        <tr>
+                            <th style="width:46%;">What an audit or failure check found</th>
+                            <th>What changed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Unconstrained generative search "won" on paper by routing bars through the spinning rear tire and 50-73 mm below the bottom bracket.</td>
+                            <td>Added hard <code>REQ-MST-023</code> buildability gates calibrated to accept all 4 reference production bikes with zero false rejections.</td>
+                        </tr>
+                        <tr>
+                            <td>Fixed-speed "treadmill" simulation silently injected horizontal energy on rock hits, erasing the speed-carrying advantage of rearward axle paths.</td>
+                            <td>Rebuilt the plant with unconstrained <code>+X</code> free-momentum 2D physics verified to <code>1.87e-5</code> conservative energy drift (<code>DT-13</code>).</td>
+                        </tr>
+                        <tr>
+                            <td>An early 4.5 Hz adaptive rider reacted faster than human muscles and artificially pumped out 90 RPM pedal bob.</td>
+                            <td>Added a ~1.0 Hz human sensory filter (<code>-10 dB</code> at 3 Hz) and C1 Hill concentric hip-speed limit; pedal-bob loss fell back to realistic physical bounds.</td>
+                        </tr>
+                        <tr>
+                            <td>Open-ended 8-bar synthesis invented an auxiliary bump-stop driven by an exposed linear slide vulnerable to mud and frame flex.</td>
+                            <td>Repackaged the front dyad into 10 sealed cartridge bearings matching the exact toggle stroke curve to <code>RMSE = 0.14 mm</code> (<code>r = 0.99992</code>).</td>
+                        </tr>
+                        <tr>
+                            <td>An early open-graph search gave an uncalibrated bonus to auxiliary dampers and could carry dead parasitic link loops.</td>
+                            <td>Removed the bonus subsidy and enforced hard dead-dyad rejection and auto-pruning inside Tier 0 (<code>DT-20</code>).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 6. How Each Change Was Made -->
+            <section class="project-section section-divided">
+                <h2>How each change was made</h2>
+                <p>Whoever writes a piece of engineering software is the worst judge of it. Building, reviewing, and verification were kept in separate sessions so no context ever certified its own work.</p>
+
+                <div class="arch-loop">
+                    <div class="arch-panel">
+                        <b>1</b>
+                        <h3>Specify</h3>
+                        <p>Update the SysML v2 requirement, interface contract, and verification target first.</p>
+                    </div>
+                    <div class="arch-panel">
+                        <b>2</b>
+                        <h3>Build</h3>
+                        <p>Write the MATLAB solver and automated unit tests together against the contract.</p>
+                    </div>
+                    <div class="arch-panel">
+                        <b>3</b>
+                        <h3>Review</h3>
+                        <p>A separate context window audits the code for hidden physics shortcuts and edge cases.</p>
+                    </div>
+                    <div class="arch-panel">
+                        <b>4</b>
+                        <h3>Break</h3>
+                        <p>Plant deliberate faults (bad pivots, tire hits, undeclared imports) to prove tests catch them.</p>
+                    </div>
+                    <div class="arch-panel">
+                        <b>5</b>
+                        <h3>Reconcile</h3>
+                        <p>Run offline OMG validation and static code checks before merging any milestone.</p>
+                    </div>
+                </div>
+
+                <div class="arch-pair">
+                    <div class="arch-panel">
+                        <h3>What was written</h3>
+                        <p class="arch-sub">Lines of code across the repository, rounded to the nearest hundred</p>
+                        <svg class="arch-chart" viewBox="0 0 490 190" role="img" aria-label="Lines of code by category in mtb-suspension-twin">
+                            <text class="ct" x="196" y="26" text-anchor="end">MATLAB digital twin (src/)</text>
+                            <rect class="br acc" x="206" y="8" width="215" height="25" rx="3"/>
+                            <text class="cb" x="429" y="26">15,500</text>
+
+                            <text class="ct" x="196" y="68" text-anchor="end">Studies &amp; sweeps (studies/)</text>
+                            <rect class="br" x="206" y="50" width="111" height="25" rx="3"/>
+                            <text class="cb" x="325" y="68">8,000</text>
+
+                            <text class="ct" x="196" y="110" text-anchor="end">Automated tests (tests/)</text>
+                            <rect class="br hi" x="206" y="92" width="80" height="25" rx="3"/>
+                            <text class="cb" x="294" y="110">5,800</text>
+
+                            <text class="ct" x="196" y="152" text-anchor="end">SysML v2 model &amp; tooling</text>
+                            <rect class="br acc" x="206" y="134" width="58" height="25" rx="3"/>
+                            <text class="cb" x="272" y="152">4,200</text>
+                        </svg>
+                    </div>
+                    <div class="arch-panel">
+                        <h3>Breaking it on purpose</h3>
+                        <p style="margin-bottom:0.75rem;">A test that has never failed proves very little. Over 78 planted faults -- bad assembly coordinates, toggle lockouts, tire collisions, overloaded bearings, and even deliberate drift planted in the SysML reconciler itself -- were injected to prove the guardrails actually trigger.</p>
+                        <p>If a planted fault slipped past a check silently, the check itself was treated as broken and fixed before moving on.</p>
+                    </div>
+                </div>
+
+                <div class="arch-nums">
+                    <div><b>29</b><span>independent audits (CR-01..CR-29)</span></div>
+                    <div><b>22</b><span>hard requirements, 0 orphans</span></div>
+                    <div><b>8,776</b><span>offline OMG AST elements, 0 drift</span></div>
+                    <div><b>38,000+</b><span>generative candidates screened</span></div>
+                </div>
+            </section>
+
+            <!-- 7. Candid Engineering Reflection -->
+            <section class="project-section section-divided">
+                <h2>What I would do differently</h2>
+                <p>Keeping the SysML v2 model at <strong>9 coarse MOSA subsystems</strong> instead of modeling every individual file paid off immediately: internal rewrites inside <code>+dynamics</code> and <code>+topology</code> never broke the architecture or required busywork updates. Where I would tighten the sequence next time is on physical realism gates: putting human neuromuscular bandwidth limits (<code>~1.0 Hz</code>), a jump-lip feedforward takeoff primitive (preventing the <code>SC-10</code> dead-sailor nose-dive), and physical packaging gates (<code>REQ-MST-023</code>) into the baseline requirements before running the first unconstrained generative search would have saved an entire mid-project rescore cycle.</p>
+            </section>
+
+            <!-- Unified Bottom Page Navigation -->
+            <nav class="page-nav-block" aria-label="Project sections">
+                <a href="../mtb-suspension-twin.html" class="page-nav-overview">&uarr; Back to the project overview</a>
+                <div class="page-nav-grid">
+                    <a href="../mtb-suspension-twin.html" class="page-nav-card">
+                        <span class="page-nav-dir">&larr; Previous</span>
+                        <span class="page-nav-title">MTB Suspension Digital Twin Overview</span>
+                        <span class="page-nav-part">Overview &middot; Hub</span>
+                    </a>
+                    <a href="physics-digital-twin.html" class="page-nav-card page-nav-card--next">
+                        <span class="page-nav-dir">Next &rarr;</span>
+                        <span class="page-nav-title">Simscape Physics Digital Twin</span>
+                        <span class="page-nav-part">Part 2 &middot; Physics Twin</span>
+                    </a>
+                </div>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-name">Alex Moroz-Smietana</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/95835795" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/Alexyms" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/mtb-sysml-data.js?v=sysml2"></script>
+    <script src="../../js/mtb-sysml.js?v=sysml2"></script>
+</body>
+</html>

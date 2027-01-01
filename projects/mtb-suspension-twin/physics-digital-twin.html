@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simscape Multibody Physics Digital Twin - Alex Moroz-Smietana</title>
+    <meta name="description" content="Programmatic Simscape Multibody 2-wheel mountain bike dynamic twin with free longitudinal momentum, annotated free-body physics, symbolic equations, 10-regime trail profiles, and frequency response.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/mtb-showcase.css?v=10tests2">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../../" class="nav-name">AMS</a>
+            <div class="nav-links">
+                <a href="../../#projects">Projects</a>
+                <a href="../../#research">Research</a>
+                <a href="../../#about">About</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="project-hero">
+        <div class="container">
+            <a href="../mtb-suspension-twin.html" class="project-hero-back">&larr; Back to MTB Suspension Twin hub</a>
+            <div class="status-row">
+                <span class="status-pill"><span class="status-dot"></span>PILLAR 02 &middot; FIRST-PRINCIPLES MULTIBODY PHYSICS</span>
+            </div>
+            <h1 class="project-hero-title">Simscape Multibody Physics Digital Twin</h1>
+            <p class="project-hero-summary">Every bike model is constructed programmatically in memory from a declarative JSON graph -- zero hand-edited Simulink files -- and verified against closed-form analytical solutions and 2D conservative energy accounting.</p>
+            <div class="project-metrics-bar">
+                <div class="metric">
+                    <span class="metric-value">1.87e-5</span>
+                    <span class="metric-label">DT-13 2D Energy Drift</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">&lt; 0.01 mm</span>
+                    <span class="metric-label">Top-Out Assembly Gate</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">10</span>
+                    <span class="metric-label">Dynamic Trail Regimes</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">Hand-Edited .slx Files</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="project-body hub-wide">
+        <div class="container">
+
+            <!-- 1. MTB Magazine Visual Free-Body Diagram & Coordinate System -->
+            <section class="project-section">
+                <span class="section-eyebrow">01 / Visual Free-Body Mechanics</span>
+                <h2>How the Bike Moves: Coordinate Axes &amp; Real-World Forces</h2>
+                <p>Early suspension simulators pull a bike across terrain at a fixed horizontal speed. That "treadmill" shortcut secretly injects infinite horizontal energy whenever a tire hits a rock, erasing the exact reason high-pivot rearward axle paths exist: <strong>carrying momentum over square edges</strong>. Our digital twin mounts the chassis on a completely free 3-DOF planar frame (<code>+X</code> surge, <code>+Y</code> heave, <code>Rz</code> pitch) so rock hits genuinely scrub forward speed, chain tension reacts through the idler, and brake torques pitch the chassis.</p>
+
+                <div class="sysml-svg-wrap">
+                    <svg viewBox="0 0 940 430" role="img" aria-label="Annotated mountain bike free-body diagram showing global coordinate axes, 3-DOF rider, 2D leading-edge tire impact, chain tension, braking torque, shock force, and pivot bearing drag">
+                        <defs>
+                            <marker id="fa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#2B5C3A"/>
+                            </marker>
+                            <marker id="fa-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#C23A30"/>
+                            </marker>
+                            <marker id="fa-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#2272B2"/>
+                            </marker>
+                            <marker id="fa-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#C48418"/>
+                            </marker>
+                            <marker id="fa-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M0,1 L9,5 L0,9 z" fill="#8A42B8"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Ground & Square-Edge Rock Profile (front tire outer R=77.5 kisses corner at x=673, y=325 with zero overlap) -->
+                        <path d="M30,365 L673,365 L673,325 L912,325 L912,398 L30,398 Z" fill="var(--bg-secondary)" stroke="var(--border)" stroke-width="1.5"/>
+                        <line x1="30" y1="365" x2="673" y2="365" stroke="var(--text-tertiary)" stroke-width="2"/>
+                        <line x1="673" y1="365" x2="673" y2="325" stroke="#C23A30" stroke-width="2.6"/>
+                        <line x1="673" y1="325" x2="912" y2="325" stroke="var(--text-tertiary)" stroke-width="2"/>
+                        <text x="686" y="350" font-family="var(--font-mono)" font-size="10" fill="#C23A30">120 mm Square-Edge Step (SC-2)</text>
+
+                        <!-- Global World Coordinate Triad (top-left) -->
+                        <g>
+                            <rect x="26" y="18" width="170" height="108" rx="6" fill="var(--bg-secondary)" stroke="var(--border)"/>
+                            <text x="38" y="37" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="var(--text-primary)">WORLD &amp; CHASSIS AXES</text>
+                            <line x1="56" y1="104" x2="128" y2="104" stroke="#2B5C3A" stroke-width="2.2" marker-end="url(#fa-g)"/>
+                            <line x1="56" y1="104" x2="56" y2="48" stroke="#2272B2" stroke-width="2.2" marker-end="url(#fa-b)"/>
+                            <path d="M84,68 A26,26 0 0,0 74,88" fill="none" stroke="#C48418" stroke-width="2" marker-end="url(#fa-a)"/>
+                            <text x="134" y="108" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="#2B5C3A">+X Surge</text>
+                            <text x="64" y="54" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="#2272B2">+Y Heave</text>
+                            <text x="90" y="74" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="#C48418">+Rz Pitch</text>
+                        </g>
+
+                        <!-- Rear Wheel (cx=275, cy=288, r=74) & Front Wheel (cx=605, cy=288, r=74) -->
+                        <circle cx="275" cy="288" r="72" fill="none" stroke="var(--text-primary)" stroke-width="11" opacity="0.22"/>
+                        <circle cx="275" cy="288" r="65" fill="none" stroke="var(--text-secondary)" stroke-width="2.2"/>
+                        <circle cx="275" cy="288" r="16" fill="var(--bg-secondary)" stroke="var(--text-secondary)" stroke-width="1.6"/>
+                        <circle cx="605" cy="288" r="72" fill="none" stroke="var(--text-primary)" stroke-width="11" opacity="0.22"/>
+                        <circle cx="605" cy="288" r="65" fill="none" stroke="var(--text-secondary)" stroke-width="2.2"/>
+                        <circle cx="605" cy="288" r="10" fill="var(--bg-secondary)" stroke="var(--text-secondary)" stroke-width="1.6"/>
+
+                        <!-- Bike Frame + High-Pivot 6-Bar Linkage + Fork -->
+                        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <!-- Front triangle -->
+                            <path d="M412,294 L375,186 L546,142 L564,174 Z" stroke="var(--text-primary)" stroke-width="7.5" opacity="0.75"/>
+                            <!-- Telescopic fork -->
+                            <line x1="556" y1="164" x2="605" y2="288" stroke="#C48418" stroke-width="5.5"/>
+                            <line x1="581" y1="227" x2="605" y2="288" stroke="var(--text-primary)" stroke-width="8.5" opacity="0.82"/>
+                            <!-- Monolithic rear swingarm -->
+                            <path d="M275,288 L398,248 L345,232 Z" stroke="var(--text-primary)" stroke-width="5.5" opacity="0.78"/>
+                            <!-- Watt DELTA 6-bar links -->
+                            <line x1="345" y1="232" x2="372" y2="205" stroke="#8C969E" stroke-width="4.5"/>
+                            <polygon points="372,205 408,197 392,222" fill="rgba(43,92,58,0.28)" stroke="#2B5C3A" stroke-width="3"/>
+                            <line x1="408" y1="197" x2="436" y2="224" stroke="#8C969E" stroke-width="4.5"/>
+                            <polygon points="416,245 436,224 446,230" fill="rgba(43,92,58,0.28)" stroke="#2B5C3A" stroke-width="3"/>
+                            <!-- Vertical low-CG shock -->
+                            <line x1="446" y1="230" x2="430" y2="291" stroke="#C23A30" stroke-width="6.5"/>
+                            <!-- Gold high-pivot idler & upper chain run -->
+                            <circle cx="408" cy="252" r="9.5" fill="rgba(196,132,24,0.35)" stroke="#C48418" stroke-width="2.4"/>
+                            <line x1="275" y1="272" x2="408" y2="243" stroke="#C48418" stroke-width="2.4" stroke-dasharray="5 3"/>
+                            <line x1="416" y1="256" x2="424" y2="294" stroke="#C48418" stroke-width="2.0" stroke-dasharray="4 3"/>
+                        </g>
+
+                        <!-- Articulated 3-DOF Rider Silhouette (arms, legs, independent torso CoM) -->
+                        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <!-- Feet on pedals (412, 294) -> knees -> hips -> shoulders -> hands on bar (542, 128) -->
+                            <polyline points="412,294 426,236 392,162 460,114" stroke="#2272B2" stroke-width="4.5" opacity="0.8"/>
+                            <polyline points="542,128 504,142 460,114" stroke="#2272B2" stroke-width="4" opacity="0.8"/>
+                            <circle cx="426" cy="136" r="14" fill="rgba(34,114,178,0.22)" stroke="#2272B2" stroke-width="2.4"/>
+                            <circle cx="478" cy="92" r="11" fill="var(--bg-secondary)" stroke="#2272B2" stroke-width="2"/>
+                            <text x="426" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="600" fill="#2272B2">CoM</text>
+                        </g>
+
+                        <!-- Force & DOF Arrows + Clean MTB-Magazine Callouts (Zero Overlaps!) -->
+                        <!-- 1. Rider 3-DOF Fore-Aft & Heave -->
+                        <line x1="395" y1="92" x2="452" y2="92" stroke="#2272B2" stroke-width="2.2" marker-start="url(#fa-b)" marker-end="url(#fa-b)"/>
+                        <line x1="426" y1="118" x2="426" y2="62" stroke="#2272B2" stroke-width="2.0" marker-end="url(#fa-b)"/>
+                        <text x="234" y="42" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#2272B2">3-DOF Suspended Rider (80% Mass)</text>
+                        <text x="234" y="57" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">Heave + Pitch + Fore-Aft Hip Shift</text>
+                        <line x1="378" y1="62" x2="412" y2="86" stroke="#2272B2" stroke-width="1" stroke-dasharray="3 2"/>
+
+                        <!-- 2. Leading-Edge 2D Wheel-Radius Impact Force at Front Tire (exact corner contact at 673,325 -> radially toward hub 605,288) -->
+                        <circle cx="673" cy="325" r="4" fill="#C23A30"/>
+                        <line x1="673" y1="325" x2="619" y2="296" stroke="#C23A30" stroke-width="2.8" marker-end="url(#fa-r)"/>
+                        <text x="692" y="226" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#C23A30">Leading-Edge 2D Tire Contact</text>
+                        <text x="692" y="242" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">nx &lt; 0 scrubs real surge momentum</text>
+                        <text x="692" y="257" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">90 kN/m tire + 800 kN/m rim stop</text>
+                        <line x1="696" y1="264" x2="674" y2="318" stroke="#C23A30" stroke-width="1" stroke-dasharray="3 2"/>
+
+                        <!-- 3. Shock + Stribeck Seal Force -->
+                        <line x1="454" y1="262" x2="494" y2="262" stroke="#C23A30" stroke-width="1" stroke-dasharray="3 2"/>
+                        <text x="692" y="132" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#2B5C3A">Shock &amp; Per-Joint Bearing Drag</text>
+                        <text x="692" y="148" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">Air (55 N) vs. Coil (12 N) seals</text>
+                        <text x="692" y="163" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">+ 7x Enduro MAX pivot drag (mu_r)</text>
+                        <line x1="686" y1="150" x2="452" y2="242" stroke="#2B5C3A" stroke-width="1" stroke-dasharray="3 2"/>
+
+                        <!-- 4. High-Pivot Chain Tension & Rearward Axle Path -->
+                        <path d="M262,288 Q250,248 258,214" fill="none" stroke="#2B5C3A" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#fa-g)"/>
+                        <text x="26" y="206" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#2B5C3A">Rearward Axle Path (+20.3 mm)</text>
+                        <text x="26" y="221" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">Moves back with rock hit</text>
+                        <line x1="200" y1="215" x2="250" y2="232" stroke="#2B5C3A" stroke-width="1" stroke-dasharray="3 2"/>
+
+                        <!-- 5. Rear Tire Traction + Brake Caliper Reaction -->
+                        <line x1="275" y1="365" x2="275" y2="327" stroke="#8A42B8" stroke-width="2.4" marker-end="url(#fa-p)"/>
+                        <line x1="275" y1="365" x2="225" y2="365" stroke="#8A42B8" stroke-width="2.4" marker-end="url(#fa-p)"/>
+                        <text x="26" y="316" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#8A42B8">Rear Traction &amp; Brake Reaction</text>
+                        <text x="26" y="331" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">F_n (grip CoV) + F_t (drive/brake)</text>
+                        <text x="26" y="346" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">Caliper torque -> real Anti-Rise</text>
+
+                        <!-- 6. Chain Tension Over Idler -->
+                        <text x="26" y="152" font-family="var(--font-display)" font-size="11" font-weight="600" fill="#C48418">High-Pivot Idler Chain Line</text>
+                        <text x="26" y="167" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-secondary)">T_chain sets Anti-Squat &amp; 0.5 deg KB</text>
+                        <line x1="226" y1="165" x2="346" y2="254" stroke="#C48418" stroke-width="1" stroke-dasharray="3 2"/>
+                    </svg>
+                    <p class="figure-caption"><strong>Free-Body Mechanics Diagram:</strong> Every arrow above is a real Newtonian force or torque inside Simscape Multibody -- zero treadmill speed-forcing and zero linearized small-angle linkage shortcuts.</p>
+                </div>
+            </section>
+
+            <!-- 2. Color-Coded Symbolic Equations (What Each Term Means Physically) -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">02 / Governing Physics Equations</span>
+                <h2>Inside the Subsystems: Symbolic Equations Decoded</h2>
+                <p>Each highlighted block below maps the exact MATLAB/Simscape codegen law directly to the physical behavior a rider feels on the trail.</p>
+
+                <div class="eq-grid">
+                    <!-- Equation 1: Shock Force Law -->
+                    <div class="eq-card">
+                        <div class="eq-card-header">
+                            <span class="eq-card-title">1. Primary Shock &amp; Auxiliary Bump-Stop Force Law</span>
+                            <span class="eq-card-tag">src/+shock/forceLaw.m &amp; auxForceLaw.m</span>
+                        </div>
+                        <div class="eq-formula">
+                            <div class="eq-row">
+                                <span class="k-math" data-tex="F_{\text{shock}}(c, v) \;=">F_shock(c, v) =</span>
+                                <span class="eq-term eq-term--green"><span class="k-math" data-tex="F_{\text{spring}}(c)">F_spring(c)</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--blue"><span class="k-math" data-tex="C_{\text{asym}}(v)\,v">C_asym(v) v</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--amber"><span class="k-math" data-tex="F_{\text{seal}}(v)\,\tanh\!\left(\dfrac{v}{v_0}\right)">F_seal(v) tanh(v / v_0)</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--red"><span class="k-math" data-tex="k_{\text{stop}}\,\max(c - c_{\max},\,0)^2">k_stop max(c - c_max, 0)^2</span></span>
+                            </div>
+                        </div>
+                        <div class="eq-legend-grid">
+                            <div class="eq-legend-item eq-legend-item--green">
+                                <strong>Air or Coil Spring Force</strong>
+                                Polytropic air spring P<sub>0</sub>(V<sub>0</sub>/(V<sub>0</sub>-Ac))<sup>n</sup> with negative chamber equalization, or linear coil k&middot;c normalized to exact 30% sag (N-1).
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--blue">
+                                <strong>4-Way Hydraulic Damper</strong>
+                                Separate low-speed / high-speed compression &amp; rebound valving (LSC/HSC/LSR/HSR), wheel-matched at sag via c<sub>wheel</sub> = c<sub>shock</sub> / LR<sup>2</sup> (N-2).
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--amber">
+                                <strong>Stribeck Quad-Ring Seal Friction</strong>
+                                55 N breakaway / 35 N sliding for pressurized Air cans vs. 12 N / 8 N for Coil -- the physical driver of Coil small-bump compliance (rho = +0.87).
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--red">
+                                <strong>D-15 Bottom-Out Bumper</strong>
+                                Smooth C1 quadratic elastomer end-stop triggering the crimson bottom-out flag in M-7 drop-rig bisection tests.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equation 2: 2D Tire Contact + Rim-Strike -->
+                    <div class="eq-card">
+                        <div class="eq-card-header">
+                            <span class="eq-card-title">2. 2D Wheel-Radius Tire Contact, Rim-Strike &amp; Momentum Scrub</span>
+                            <span class="eq-card-tag">src/+dynamics/buildModel.m (DT-11)</span>
+                        </div>
+                        <div class="eq-formula">
+                            <div class="eq-row">
+                                <span class="eq-row-tag">Normal + Rim</span>
+                                <span class="k-math" data-tex="F_n(\delta, \dot{\delta}) \;=">F_n(delta, delta_dot) =</span>
+                                <span class="eq-term eq-term--blue"><span class="k-math" data-tex="\max\!\bigl(0,\; k_{\text{tire}}\delta + c_{\text{tire}}\dot{\delta}\bigr)">max(0, k_tire delta + c_tire delta_dot)</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--red"><span class="k-math" data-tex="k_{\text{rim}}\,\max(\delta - 55\,\text{mm},\,0)">k_rim max(delta - 55 mm, 0)</span></span>
+                            </div>
+                            <div class="eq-row">
+                                <span class="eq-row-tag">World Vector</span>
+                                <span class="k-math" data-tex="\mathbf{F}_{\text{world}} \;=">F_world =</span>
+                                <span class="eq-term eq-term--green"><span class="k-math" data-tex="F_n\,\mathbf{n}_{\text{lead}}\;\;(n_x < 0)">F_n n_lead (n_x &lt; 0)</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--purple"><span class="k-math" data-tex="F_t(\mu, v_{\text{slip}})\,\mathbf{t}_{\text{lead}}">F_t(mu, v_slip) t_lead</span></span>
+                            </div>
+                        </div>
+                        <div class="eq-legend-grid">
+                            <div class="eq-legend-item eq-legend-item--blue">
+                                <strong>Pneumatic Tire Carcass</strong>
+                                Unilateral 90 kN/m tire spring + 120 Ns/m carcass damping; drops cleanly to 0 N when airborne (turning the animated tire amber-orange).
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--red">
+                                <strong>Rim-Strike Guard (55 mm)</strong>
+                                Stiff 800 kN/m aluminum/carbon rim stop prevents unphysical tire penetration on harsh 120 mm square-edge curb impacts.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--green">
+                                <strong>Leading-Face Impact Normal</strong>
+                                Scans the circular 29er tire envelope ahead of the hub so square edges push rearward (n<sub>x</sub> &lt; 0), directly rewarding rearward axle paths.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--purple">
+                                <strong>Coulomb Traction &amp; Braking</strong>
+                                Unilateral tire-dirt friction couples drive torque and brake caliper forces directly into chassis pitch and Anti-Squat / Anti-Rise response.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equation 3: Cartridge Pivot Bearing Friction -->
+                    <div class="eq-card">
+                        <div class="eq-card-header">
+                            <span class="eq-card-title">3. Per-Joint Cartridge Pivot Bearing Drag (Zero Stiction Spike)</span>
+                            <span class="eq-card-tag">src/+dynamics/bearingFrictionLaw.m (REQ-MST-025)</span>
+                        </div>
+                        <div class="eq-formula">
+                            <div class="eq-row">
+                                <span class="k-math" data-tex="\tau_{\text{brg},i}(\omega_i, F_i) \;=\; -\Bigl(">tau_brg,i(omega_i, F_i) = -(</span>
+                                <span class="eq-term eq-term--amber"><span class="k-math" data-tex="\tau_{\text{lip}}">tau_lip</span></span>
+                                <span class="k-math" data-tex="+">+</span>
+                                <span class="eq-term eq-term--green"><span class="k-math" data-tex="\mu_{\text{roll}}\,r_{\text{pitch}}\,|\lambda_i F_{\text{shock}}|">mu_roll r_pitch |lambda_i F_shock|</span></span>
+                                <span class="k-math" data-tex="\Bigr)\,\cdot">) *</span>
+                                <span class="eq-term eq-term--blue"><span class="k-math" data-tex="\tanh\!\left(\dfrac{\omega_i}{\omega_{\text{reg}}}\right)">tanh(omega_i / omega_reg)</span></span>
+                            </div>
+                        </div>
+                        <div class="eq-legend-grid">
+                            <div class="eq-legend-item eq-legend-item--amber">
+                                <strong>Full-Complement Lip-Seal Drag</strong>
+                                Constant grease/seal drag per Enduro MAX 6902 bearing -- unlike pressurized shock seals, ball bearings have zero breakaway stiction spike.
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--green">
+                                <strong>Virtual-Work Radial Load Scaling</strong>
+                                Exact static-equilibrium multiplier &lambda;<sub>i</sub> scales rolling drag with real linkage force (quantifying 0.9% Single Pivot vs. 8.3% 6-Bar vs. 18.5% linear slider bob share).
+                            </div>
+                            <div class="eq-legend-item eq-legend-item--blue">
+                                <strong>Smooth Monotonic Regularization</strong>
+                                Strictly dissipative (P = -&tau;&middot;&omega; &ge; 0) with clean C-infinity sign reversal and exact 0.0 return when disabled for DT-13 energy conservation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Visual 10-Regime Real-World Trail Test Battery Atlas -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">03 / Real-World Trail Test Battery</span>
+                <h2>All 10 Deterministic Trail Regimes Visualized</h2>
+                <p>Every candidate in the Cluster Atlas runs through one compiled Fast-Restart Simscape model across ten complementary real-world scenarios -- from 120 mm square-edge curbs and ISO root chatter to +8 deg technical rock climbs, 0.82 g compression G-outs, and -18 deg steep braking ledges.</p>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_test_battery_profiles.png" alt="10-panel visual atlas of all ten deterministic trail terrain profiles and test regimes">
+                    <p class="figure-caption"><strong>10-Regime Trail Test Battery Atlas:</strong> Exact seeded elevation profiles, grades, speeds, and primary evaluation metrics generated from <code>src/+terrain/generate.m</code> (all 24 Atlas configurations settled cleanly from static equilibrium across all 10 regimes).</p>
+                </div>
+
+                <!-- Interactive All-10-Tests Simscape Video Sequence -->
+                <div class="tracker-shell" style="margin-top:var(--space-xl);">
+                    <div class="tracker-header" style="margin-bottom:var(--space-md);">
+                        <div class="tracker-title-block">
+                            <h3 style="margin:0 0 0.2rem 0;font-size:1.12rem;">Live Simscape Replay: All 10 Trail Tests Back-to-Back</h3>
+                            <p class="tracker-subtitle">Winning Buildable Watt DELTA 6-Bar [Air] simulated under one compiled Fast-Restart Simscape model across every regime above. Click any test card to jump directly to that impact.</p>
+                        </div>
+                    </div>
+                    <div class="video-stage">
+                        <video id="mtb-comp-video" playsinline disablePictureInPicture preload="auto" poster="../../assets/images/mtb/poster_ten_tests.jpg">
+                            <source src="../../assets/videos/mtb_test_compilation.mp4?v=10tests2" type="video/mp4">
+                            Your browser does not support HTML5 video playback.
+                        </video>
+                        <div class="video-transport" aria-label="Interactive video scrubber">
+                            <div class="video-btn-row">
+                                <button type="button" class="tracker-btn is-active" id="mtb-vid-play">Play</button>
+                                <button type="button" class="tracker-btn" id="mtb-vid-back" title="Step back 0.1 s">-0.1s</button>
+                                <button type="button" class="tracker-btn" id="mtb-vid-fwd" title="Step forward 0.1 s">+0.1s</button>
+                            </div>
+                            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-tertiary);">SCRUB</span>
+                            <input type="range" id="mtb-vid-scrubber" min="0" max="1000" value="0" aria-label="Seek video timeline">
+                            <span class="video-time-readout" id="mtb-vid-time">0:00.0 / 0:29.5</span>
+                            <div class="btn-group video-speed-group" role="group" aria-label="Playback speed">
+                                <button type="button" class="tracker-btn" data-vid-speed="0.5">0.5x</button>
+                                <button type="button" class="tracker-btn is-active" data-vid-speed="1">1x</button>
+                                <button type="button" class="tracker-btn" data-vid-speed="1.5">1.5x</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-chapters video-chapters--ten">
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="0">
+                            <span class="video-chapter-num">01 / 0:00</span>
+                            <span class="video-chapter-title">SC-2 Curb (120 mm)</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="3.03">
+                            <span class="video-chapter-num">02 / 0:03</span>
+                            <span class="video-chapter-title">SC-3 Root Chatter</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="5.70">
+                            <span class="video-chapter-num">03 / 0:06</span>
+                            <span class="video-chapter-title">SC-4 90 RPM Pedal</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="8.07">
+                            <span class="video-chapter-num">04 / 0:08</span>
+                            <span class="video-chapter-title">SC-10 Tabletop Jump</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="11.33">
+                            <span class="video-chapter-num">05 / 0:11</span>
+                            <span class="video-chapter-title">SC-11 3-Hit Drops</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="14.63">
+                            <span class="video-chapter-num">06 / 0:15</span>
+                            <span class="video-chapter-title">SC-13 G-Out Bowl</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="17.60">
+                            <span class="video-chapter-num">07 / 0:18</span>
+                            <span class="video-chapter-title">SC-8 -10 deg Brake</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="20.73">
+                            <span class="video-chapter-num">08 / 0:21</span>
+                            <span class="video-chapter-title">SC-14 -18 deg Tech</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="23.87">
+                            <span class="video-chapter-num">09 / 0:24</span>
+                            <span class="video-chapter-title">SC-12 +8 deg Climb</span>
+                        </button>
+                        <button type="button" class="video-chapter-btn" data-chapter-sec="26.53">
+                            <span class="video-chapter-num">10 / 0:27</span>
+                            <span class="video-chapter-title">M-7 1.75 m Drop</span>
+                        </button>
+                    </div>
+                    <p class="tracker-footnote">
+                        <strong>Visual Key:</strong> Dark charcoal tires = ground contact; <strong>amber-orange tires = wheel airborne / 0 N contact force</strong>; amber rear shock flashes <strong>crimson red</strong> when hitting the hard bottom-out elastomer stop. <strong>Honest Model Note (Chapter 04 -- SC-10 Jump):</strong> The rider nearly goes over the bars mid-air due to real rear-wheel rebound buck off the 19.5 deg curved lip -- a candid view of where a ~1.0 Hz reactive balance loop stops and feedforward jump-lip preload begins (see Part 3: Rider Control).
+                    </p>
+                </div>
+            </section>
+
+            <!-- 4. Static Curve Overlay & Dynamic Frequency Response -->
+            <section class="project-section section-divided">
+                <span class="section-eyebrow">04 / Static Curves vs. Dynamic Frequency Response</span>
+                <h2>How Geometries Separate Across Frequencies (0.3 - 30 Hz)</h2>
+                <p>Static 30%-sag Air wheel-force curves look deceptively close because adiabatic air compression dominates at zero velocity. Switching to a <strong>frequency-domain Bode view</strong> (2-DOF sprung chassis + unsprung 29er wheel + 90 kN/m pneumatic tire) immediately exposes why Coil dominates <code>5-15 Hz</code> chatter traction while progressive linkages and Open 8-Bar's hydraulic bump-stop arrest <code>1-2 Hz</code> big-hit and G-out compression.</p>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_suspension_bode.png" alt="Rear suspension frequency response Bode plot showing chassis transmissibility and dynamic tire load from 0.3 to 30 Hz">
+                    <p class="figure-caption"><strong>Suspension Frequency Response (Bode Transmissibility &amp; Dynamic Tire Load):</strong> Compares Watt DELTA 6-Bar [Coil] (deepest chatter isolation &amp; lowest 10-16 Hz tire-skip load), Watt DELTA [Air] vs. Dreadnought V2 [Air] (55 N seal stiction raises small-amplitude transmissibility), and Open 8-Bar 10R at deep travel (145 mm, auxiliary hydraulic bump-stop clamping down the 1-2 Hz big-hit body resonance).</p>
+                </div>
+
+                <div class="figure">
+                    <img src="../../assets/images/mtb/fig_design_sheets_comparison.png" alt="Multi-bike overlay of standard 6-panel suspension curves">
+                    <p class="figure-caption"><strong>Simulated 3-Bike Curve Overlay (30% Sag Air):</strong> Cross-topology comparison of Watt DELTA 6-Bar (phi = -86 deg), Open 8-Bar 10R, and Stock Dreadnought V2 evaluated through identical normalized contracts -- showing axle path, leverage ratio, shock force, static wheel force, anti-squat/anti-rise, and descending pedal kickback.</p>
+                </div>
+            </section>
+
+            <!-- Unified Bottom Page Navigation -->
+            <nav class="page-nav-block" aria-label="Project sections">
+                <a href="../mtb-suspension-twin.html" class="page-nav-overview">&uarr; Back to the project overview</a>
+                <div class="page-nav-grid">
+                    <a href="sysml-architecture.html" class="page-nav-card">
+                        <span class="page-nav-dir">&larr; Previous</span>
+                        <span class="page-nav-title">SysML v2 &amp; MOSA Architecture</span>
+                        <span class="page-nav-part">Part 1 &middot; Architecture</span>
+                    </a>
+                    <a href="rider-control.html" class="page-nav-card page-nav-card--next">
+                        <span class="page-nav-dir">Next &rarr;</span>
+                        <span class="page-nav-title">Human-Bandwidth 3-DOF Rider Control</span>
+                        <span class="page-nav-part">Part 3 &middot; Rider Control</span>
+                    </a>
+                </div>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-name">Alex Moroz-Smietana</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/95835795" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/Alexyms" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/mtb-viewer.js?v=10tests2"></script>
+    <script>
+        (function () {
+            function renderAllMath() {
+                if (!window.katex) return;
+                document.querySelectorAll(".k-math[data-tex]").forEach(function (el) {
+                    window.katex.render(el.getAttribute("data-tex"), el, {
+                        throwOnError: false,
+                        displayMode: false
+                    });
+                });
+            }
+            if (document.readyState === "complete") { renderAllMath(); }
+            else { window.addEventListener("load", renderAllMath); }
+        })();
+    </script>
+</body>
+</html>
