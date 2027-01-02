@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent-Based Modeling: Understanding a System Through Its Individuals - Alex Moroz-Smietana</title>
+    <meta name="description" content="What agent-based modeling is, when to use it, and how to make its results trustworthy, shown through an evolving predator-prey simulation with warning calls.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .figure video { width: 100%; display: block; border-radius: calc(var(--border-radius) - 2px); }
+        .abm-table-wrap { overflow-x: auto; margin: var(--space-xl) 0; }
+        .abm-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .abm-table th { font-family: var(--font-display); font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; text-align: left; color: var(--text-tertiary); padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--border); }
+        .abm-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); vertical-align: top; }
+        .abm-table td:first-child { font-family: var(--font-display); font-weight: 500; color: var(--text-primary); }
+        .abm-table tbody tr:last-child td { border-bottom: none; }
+        .abm-refs { list-style: none; }
+        .abm-refs li { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); padding-left: 1.5rem; text-indent: -1.5rem; margin-bottom: 0.75rem; }
+        .abm-refs a { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../" class="nav-name">AMS</a>
+            <div class="nav-links">
+                <a href="../#projects">Projects</a>
+                <a href="../#research">Research</a>
+                <a href="../#about">About</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="project-hero">
+        <div class="container">
+            <a href="../#research" class="project-hero-back">&larr; Back to research</a>
+            <h1 class="project-hero-title">Agent-Based Modeling: Understanding a System Through Its Individuals</h1>
+            <p class="project-hero-summary">Some systems are hard to understand from the top down, because their behavior comes from many individuals reacting to each other. Agent-based modeling simulates those individuals directly and lets the behavior of the whole emerge. This page explains the technique and shows how I applied it to a predator-prey world whose animals can warn each other and evolve.</p>
+            <div class="project-metrics-bar">
+                <div class="metric">
+                    <span class="metric-value">1,040</span>
+                    <span class="metric-label">Agents at Start</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">8</span>
+                    <span class="metric-label">Incremental Builds</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">10</span>
+                    <span class="metric-label">Evolving Traits</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">20,000</span>
+                    <span class="metric-label">Time Units, Longest Runs</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Body -->
+    <main class="project-body">
+        <div class="container">
+
+            <section class="project-section" id="technique">
+                <h2>The Technique</h2>
+                <p>An agent-based model is a population of simple decision makers sharing a space. Each one follows its own rules and acts only on what it can sense nearby. Nobody programs the behavior of the whole. You write the rules for the individual, run the population, and observe what the system does.</p>
+                <p>Traffic is a familiar example. No driver intends to create a jam, yet one can form on an open road with no obstruction at all (Sugiyama et al., 2008), as each driver brakes slightly harder than the car ahead. Average flow rates can tell you that the jam exists. A model of individual drivers can show you which habit creates it, and what happens if some of them drive differently.</p>
+                <p>The simple picture has a limit. A set of rules will always produce some behavior, and a convincing animation is not evidence. Most of the skill lies in showing that a result comes from the mechanism being studied and not from an accident of how the model was set up.</p>
+                <div class="figure">
+                    <video controls muted loop playsinline preload="metadata" poster="../assets/images/abm/abm_simulation_poster.jpg" aria-label="Simulation of rabbits and foxes on a field of grass, with population counts over time">
+                        <source src="../assets/videos/abm_simulation.mp4" type="video/mp4">
+                    </video>
+                    <p class="figure-caption">The finished model running. Rabbits eat (blue), look up (white) or react to a warning (amber) while foxes (red) hunt them. The boom and bust cycle on the right is not written anywhere in the code. It emerges from individual decisions.</p>
+                </div>
+                <h3>When it is the right tool</h3>
+                <p>Agent-based models are slower to run and harder to analyze than equations, so they have to earn their place. I reach for one when the averages hide the part that matters.</p>
+                <div class="abm-table-wrap">
+                    <table class="abm-table">
+                        <thead><tr><th>Consideration</th><th>Equations for averages</th><th>Agent-based model</th></tr></thead>
+                        <tbody>
+                            <tr><td>Contact</td><td>Everyone can meet everyone</td><td>Location decides who meets whom</td></tr>
+                            <tr><td>Individuals</td><td>Interchangeable</td><td>Different, and the differences matter</td></tr>
+                            <tr><td>Behavior</td><td>Fixed rates</td><td>Responds to local conditions and can adapt</td></tr>
+                            <tr><td>Cost</td><td>Fast and often solvable</td><td>Many repeated runs, analyzed statistically</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="project-section" id="test-case">
+                <h2>The Test Case</h2>
+                <p>I wanted a system small enough to control and rich enough to surprise me. Predators and prey are the classic starting point. I added a communication layer: rabbits that see a fox call out, and rabbits close enough to hear the call may look up, pass it on, or both.</p>
+                <p>That creates a real design tension, because the caller pays while its neighbors benefit. Nature has the same problem: ground squirrels call more readily when relatives are close by (Sherman, 1977). The network that carries the warning is not fixed either. Who can hear whom depends on where each animal stands and how far it can hear, and it changes as animals move, breed and die.</p>
+                <div class="figure">
+                    <video controls muted loop playsinline preload="metadata" poster="../assets/images/abm/abm_cascade_poster.jpg" aria-label="Animation of one warning call spreading between rabbits as a fox approaches">
+                        <source src="../assets/videos/abm_cascade.mp4" type="video/mp4">
+                    </video>
+                    <p class="figure-caption">One warning spreading, staged by hand to the model's scale. A rabbit looks up (white), sees the fox (red) and calls (amber ring). Rabbits that hear it are outlined in amber, and some pass it on.</p>
+                </div>
+                <h3>One currency for every decision</h3>
+                <p>The most important architectural choice was to price nearly everything in energy. Movement, fleeing and calling all draw on the same store, and so does any sight, hearing or speed an animal evolves beyond its starting point. Looking up costs a bite of food. A rabbit that runs out of energy dies, and one that saves enough reproduces.</p>
+                <p>This means I never had to tell the model what a good strategy is. Every ability has to pay for itself, and selection decides which ones do.</p>
+                <div class="figure">
+                    <img src="../assets/images/abm/abm_energy_turns.png" alt="Energy gained and lost in one turn by a rabbit that eats, looks up or flees, and by a fox that wanders, chases or catches a rabbit">
+                    <p class="figure-caption">The energy budget of a single turn. One catch pays for fewer than four turns of chasing, and a rabbit that looks up gives up its meal to do it. Circles show how far the animal sees in each state.</p>
+                </div>
+            </section>
+
+            <section class="project-section" id="method">
+                <h2>Making the Results Trustworthy</h2>
+                <p>Interacting mechanisms are difficult to debug, because a wrong rule still produces a plausible world. I treated the model as a system to be integrated and verified in steps.</p>
+                <h3>One mechanism at a time</h3>
+                <p>The model grew through eight builds, each adding one main capability. With its new feature switched off, every build had to reproduce the previous one step for step using identical random numbers. New rules were also checked on small scenes placed by hand where the right answer was known.</p>
+                <div class="abm-table-wrap">
+                    <table class="abm-table">
+                        <thead><tr><th>Build</th><th>What it added</th><th>What it taught me</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Base</td><td>Random movement, births and deaths by chance</td><td>Both species lasted in only 4 of 20 runs</td></tr>
+                            <tr><td>2. Energy</td><td>Grass, and an energy store for every animal</td><td>Both species lasted in 20 of 20 runs, over a longer test</td></tr>
+                            <tr><td>3. Pursuit</td><td>Sight, fleeing and chasing</td><td>Seeing a fox cut the catch rate roughly in half</td></tr>
+                            <tr><td>4. Alarm</td><td>Calls, hearing and relaying</td><td>The obvious response to a warning can backfire</td></tr>
+                            <tr><td>5. Looking up</td><td>A warned rabbit checks for danger before running</td><td>Warnings lowered the catch rate</td></tr>
+                            <tr><td>6. Evolution</td><td>Inherited traits with small mutations</td><td>Two thirds of rabbits starved, so predation selected only weakly</td></tr>
+                            <tr><td>7. Foraging</td><td>Rabbits move toward richer grass</td><td>Predation became the main cause of death</td></tr>
+                            <tr><td>8. Blind feeding</td><td>A rabbit sees less while it eats</td><td>Hearing finally paid for itself</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <p class="callout-title">A sensible rule that failed</p>
+                    <p>In build 4, a warned rabbit ran away from whoever called. That helped when only the original caller was heard. Once warnings were relayed through the herd, foxes caught more rabbits than with no warning system at all. I replaced the rule in build 5: a warning now prompts a rabbit to look for itself.</p>
+                </div>
+                <h3>A control for evolution</h3>
+                <p>In early evolving runs, hearing range kept shrinking. The easy conclusion was that hearing is not worth having. But extra hearing cost energy while reduced hearing saved none, so the trait could drift downward even if it had no effect on survival.</p>
+                <p>To separate the two, I gave every rabbit a dummy trait that is inherited, mutated and charged exactly like hearing but does nothing. Over the longest runs, about half of the decline appeared in the dummy trait as well. Only the gap between the two lines can be credited to selection.</p>
+                <div class="figure">
+                    <img src="../assets/images/abm/abm_hearing_vs_control.png" alt="Evolved hearing range against its control trait at three levels of sight while eating. Hearing ends below the control at 0.07, level with it at 0.04 and above it at 0.03">
+                    <p class="figure-caption">Hearing (blue) against its do-nothing control (grey) as every trait evolves. Reading the blue line alone would have been misleading. Lines average the runs that still had foxes, and bands show one standard error.</p>
+                </div>
+                <h3>Repetition and prediction</h3>
+                <p>A single run of a random process is an anecdote. Comparisons were repeated across different random seeds, and runs in which a species died out were reported instead of discarded. For the main experiments, predictions were written down before the runs. Several were wrong, and the misses shaped what I tested next.</p>
+            </section>
+
+            <section class="project-section" id="results">
+                <h2>What the Model Revealed</h2>
+                <p>With that foundation in place, one experiment shows what the technique can do. Half of a herd could hear warnings and half was deaf. Both lived in the same world until one kind disappeared or the run reached its time limit. I then changed a single parameter: how far a rabbit can see while it eats.</p>
+                <div class="figure">
+                    <video controls muted loop playsinline preload="metadata" poster="../assets/images/abm/abm_contest_poster.jpg" aria-label="Side by side simulations of hearing and deaf rabbits competing at two levels of sight while eating">
+                        <source src="../assets/videos/abm_contest.mp4" type="video/mp4">
+                    </video>
+                    <p class="figure-caption">The same contest in two worlds that differ by one number. Left, feeding rabbits see well and the deaf kind (yellow) takes over. Right, they see poorly and the hearing kind (blue) does. The world is 2 units wide, so a sight of 0.07 is very short.</p>
+                </div>
+                <div class="figure">
+                    <img src="../assets/images/abm/abm_contest_outcomes.png" alt="Outcomes of 24 contests. At sight 0.07 deaf rabbits won 8 of 8. At 0.05 each kind won 2 and 4 were undecided. At 0.03 hearing rabbits won 8 of 8">
+                    <p class="figure-caption">Each square is one complete run. The outcome reverses as a feeding rabbit's own view gets worse.</p>
+                </div>
+                <p>The value of a warning depended on what the individual could already see for itself. Nothing in the rules states that relationship.</p>
+                <p>The model also showed individual and group outcomes pulling apart. Rabbits that paid to relay every warning lost to rabbits that never did in 8 of 8 contests. Yet a herd made up entirely of relayers had population swings about a third as large, at the price of being about a quarter smaller on average. Limiting relays to close relatives slowed the loss to free riders but did not prevent it. That is consistent with the argument that when relatives live side by side, they also compete with each other (Taylor, 1992).</p>
+                <div class="callout">
+                    <p class="callout-title">Local optimization, system failure</p>
+                    <p>When fox eyesight was free to evolve without a limit, better hunters kept winning until the foxes overhunted their prey and starved. They died out in 4 of 6 runs. Each step favored the individual fox and weakened the population.</p>
+                </div>
+            </section>
+
+            <section class="project-section" id="applications">
+                <h2>Where I Would Apply It</h2>
+                <p>Rabbits and foxes are a convenient test bed. The structure underneath them appears wherever independent units share space, resources and partial information.</p>
+                <p>In a fleet of autonomous vehicles, each unit has its own sensors and can broadcast what it sees. An agent-based model can test how much sharing is worth its bandwidth, and whether relayed information helps or misleads. On a factory floor, the agents might be carts, operators and machines, and the question becomes which local dispatch rule creates a bottleneck three stations away. Supplier networks raise similar questions about how a local shortage spreads.</p>
+                <p>In each case the model is most useful early, while the rules of interaction are still a design choice. It can expose a harmful rule before anyone builds hardware around it.</p>
+            </section>
+
+            <section class="project-section" id="limits">
+                <h2>Limits</h2>
+                <p>These results describe this model, not animal behavior in general. I chose the energy prices, most contests used eight runs, and foxes died out in half of the evolving runs at the lowest sight setting. The evolving result may also depend on how abilities are priced, since an animal paid for extra hearing but saved nothing by giving it up. The contests are therefore the stronger evidence.</p>
+            </section>
+
+            <section class="project-section" id="references">
+                <h2>References</h2>
+                <p>The model extends the predator-prey example in Hiroki Sayama's textbook and runs on his PyCX simulator (Sayama, 2013, 2015). It was developed for his course, SYSEN 5214, Introduction to Agent-Based Modeling, at Cornell University in Fall 2026. The other sources shaped the questions it asks.</p>
+                <ul class="abm-refs">
+                    <li>Klamser, P. P., and Romanczuk, P. (2021). Collective predator evasion: Putting the criticality hypothesis to the test. <em>PLoS Computational Biology</em>, 17(3), e1008832. <a href="https://doi.org/10.1371/journal.pcbi.1008832" target="_blank" rel="noopener">doi</a></li>
+                    <li>Poel, W., Daniels, B. C., Sosna, M. M. G., Twomey, C. R., Leblanc, S. P., Couzin, I. D., and Romanczuk, P. (2022). Subcritical escape waves in schooling fish. <em>Science Advances</em>, 8(25), eabm6385. <a href="https://doi.org/10.1126/sciadv.abm6385" target="_blank" rel="noopener">doi</a></li>
+                    <li>Reynolds, C. W. (1987). Flocks, herds, and schools: A distributed behavioral model. <em>Computer Graphics</em>, 21(4), 25-34. <a href="https://doi.org/10.1145/37402.37406" target="_blank" rel="noopener">doi</a></li>
+                    <li>Rosenthal, S. B., Twomey, C. R., Hartnett, A. T., Wu, H. S., and Couzin, I. D. (2015). Revealing the hidden networks of interaction in mobile animal groups allows prediction of complex behavioral contagion. <em>PNAS</em>, 112(15), 4690-4695. <a href="https://doi.org/10.1073/pnas.1420068112" target="_blank" rel="noopener">doi</a></li>
+                    <li>Sayama, H. (2013). PyCX: A Python-based simulation code repository for complex systems education. <em>Complex Adaptive Systems Modeling</em>, 1, 2. <a href="https://doi.org/10.1186/2194-3206-1-2" target="_blank" rel="noopener">doi</a></li>
+                    <li>Sayama, H. (2015). <em>Introduction to the Modeling and Analysis of Complex Systems</em>. Open SUNY Textbooks. Chapters 16 and 19. <a href="https://milneopentextbooks.org/introduction-to-the-modeling-and-analysis-of-complex-systems" target="_blank" rel="noopener">open textbook</a></li>
+                    <li>Sayama, H. (2024). Swarm systems as a platform for open-ended evolutionary dynamics. arXiv:2409.01469. <a href="https://arxiv.org/abs/2409.01469" target="_blank" rel="noopener">arXiv</a></li>
+                    <li>Sherman, P. W. (1977). Nepotism and the evolution of alarm calls. <em>Science</em>, 197(4310), 1246-1253.</li>
+                    <li>Sugiyama, Y., Fukui, M., Kikuchi, M., Hasebe, K., Nakayama, A., Nishinari, K., Tadaki, S., and Yukawa, S. (2008). Traffic jams without bottlenecks: Experimental evidence for the physical mechanism of the formation of a jam. <em>New Journal of Physics</em>, 10, 033001. <a href="https://doi.org/10.1088/1367-2630/10/3/033001" target="_blank" rel="noopener">doi</a></li>
+                    <li>Taylor, P. D. (1992). Altruism in viscous populations: An inclusive fitness model. <em>Evolutionary Ecology</em>, 6, 352-356. <a href="https://doi.org/10.1007/BF02270971" target="_blank" rel="noopener">doi</a></li>
+                    <li>Taylor-Davies, M., Hamon, G., Boulet, T., and Moulin-Frier, C. (2024). Emergent kin selection of altruistic feeding via non-episodic neuroevolution. arXiv:2411.10536. <a href="https://arxiv.org/abs/2411.10536" target="_blank" rel="noopener">arXiv</a></li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-name">Alex Moroz-Smietana</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/95835795" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+                    <a href="https://github.com/Alexyms" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
