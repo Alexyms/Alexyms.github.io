@@ -68,7 +68,7 @@
                 <span class="section-eyebrow">01 / Plain-Language Overview &amp; R&amp;D Impact</span>
                 <h2>From Trial-and-Error Prototyping to a Product Portfolio Map</h2>
                 <p>Most mechanical product development starts by picking a layout the team already knows (a familiar 4-bar bike linkage, a known pump housing, or last year's chassis) and nudging bolt locations until a prototype feels acceptable. That approach is safe, but it rarely leaves the neighborhood of what competitors already sell, and each physical mule burns months and tens of thousands of dollars.</p>
-                <p><strong>Generative topology synthesis flips that workflow.</strong> Instead of asking a computer to polish one human sketch, the search is given the laws of physics, a set of strict real-world buildability guardrails (tire clearance, ground clearance, bearing loads, water-bottle fit), and permission to add, remove, or rewire mechanical links. The software then explores 16,000 candidate mechanisms in about three minutes, keeps the best specialist in every performance niche, and hands leadership a clear map of what is physically possible.</p>
+                <p><strong>Generative topology synthesis flips that workflow.</strong> Instead of asking a computer to polish one human sketch, the search is given the laws of physics, a set of strict real-world buildability guardrails (tire clearance, ground clearance, bearing loads, water-bottle fit), and permission to add, remove, or rewire mechanical links. The software then explores 16,000 candidate mechanisms in under four minutes, keeps the best specialist in every performance niche, and hands leadership a clear map of what is physically possible.</p>
 
                 <div class="process-flow-grid">
                     <div class="process-step">
@@ -79,7 +79,7 @@
                     <div class="process-step">
                         <span class="process-step-num">STEP 02</span>
                         <h4>Screen 16,000 Ideas Fast</h4>
-                        <p>A math solver taking about 9.7 ms per concept evaluates thousands of 4-bar, 6-bar, and 8-bar layouts on a single laptop, automatically populating every riding niche rather than collapsing to one guess.</p>
+                        <p>A math solver taking about 10 to 14 ms per concept evaluates thousands of 4-bar, 6-bar, and 8-bar layouts on a single laptop, automatically populating every riding niche rather than collapsing to one guess.</p>
                     </div>
                     <div class="process-step">
                         <span class="process-step-num">STEP 03</span>
@@ -114,7 +114,7 @@
                     <div class="exec-card">
                         <span class="exec-card-kicker">Finding 02 &middot; Component Synergy</span>
                         <h3>Air vs. Coil Is a Systems Choice</h3>
-                        <p>Coil shocks dominate small-bump chatter speed (55 N vs. 12 N seal friction) but require progressive linkages to avoid bottoming out. Pairing a linear coil with a progressive 6-bar or auxiliary bump-stop resolves that trade-off cleanly.</p>
+                        <p>Coil shocks dominate small-bump chatter speed (55 N vs. 12 N seal friction) but require progressive linkages to avoid bottoming out. Pairing a coil with a progressive 6-bar or an auxiliary bump-stop helps but does not remove the trade-off: the best coil setup survives a 1.18 m flat drop, against 2.32 m for the best air setup.</p>
                     </div>
                     <div class="exec-card">
                         <span class="exec-card-kicker">Finding 03 &middot; White Space vs. Physics Walls</span>
@@ -171,7 +171,7 @@
                             <tr>
                                 <td><strong>Open-Ended Graph Search</strong></td>
                                 <td><code>topology.mutateGraph</code> + MAP-Elites (32 behavioral cells)</td>
-                                <td class="num">16k / ~3 min</td>
+                                <td class="num">16k / ~4 min</td>
                                 <td>Preserves Grubler mobility <code>M = 3(N-1) - 2J1 = 1</code> while growing/pruning binary Assur dyads, rewiring shock eyelets, and adding optional <code>M = 1</code> aux bump-stops.</td>
                             </tr>
                             <tr class="is-highlight">
@@ -186,7 +186,7 @@
 
                 <div class="figure">
                     <img src="../../assets/images/mtb/fig_open_synth_overview.png" alt="Open-ended Assur-group MAP-Elites archive coverage and buildable discoveries">
-                    <p class="figure-caption"><strong>Simulated Generative Archive (Seed 2028, 16,000 Evaluations):</strong> Open-ended Assur-group MAP-Elites search under strict <code>REQ-MST-023</code> packaging gates. It found 6,323 buildable candidates spanning all 32/32 behavioral niches and 200 unique canonical linkage graphs, including both the selected <strong>Buildable Watt DELTA 6-Bar</strong> and the dual-damper <strong>Open 8-Bar + Hydraulic Bump-Stop</strong>.</p>
+                    <p class="figure-caption"><strong>Simulated Generative Archive (Seed 2028, 16,000 Evaluations):</strong> Open-ended Assur-group MAP-Elites search under strict <code>REQ-MST-023</code> packaging gates. It found 6,323 buildable candidates spanning all 32/32 behavioral niches and 200 unique canonical linkage graphs, including the dual-damper <strong>Open 8-Bar + Hydraulic Bump-Stop</strong>. The selected <strong>Buildable Watt DELTA 6-Bar</strong> came from a separate search of 22,000 template-based candidates.</p>
                 </div>
 
                 <div class="callout">

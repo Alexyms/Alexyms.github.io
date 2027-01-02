@@ -40,7 +40,7 @@
                 <span class="status-pill"><span class="status-dot"></span>PILLAR 03 &middot; ADAPTIVE CONTROL &amp; BIOMECHANICS</span>
             </div>
             <h1 class="project-hero-title">Human-Bandwidth 3-DOF MRAC Rider Control</h1>
-            <p class="project-hero-summary">In this model, the 80 kg rider is 89% of the total system mass (with 80% of rider mass in the suspended 3-DOF torso) and is not a rigid lump bolted to the frame. Building a physically plausible adaptive rider controller turned out to be just as decisive for realistic suspension behavior as the linkage itself.</p>
+            <p class="project-hero-summary">In this model, the 80 kg rider makes up 89% of the system mass and is not a rigid lump bolted to the frame. That share is higher than on a real bike because the modeled 9.6 kg bike counts only the frame, linkage, wheels, and fork lowers. Building a physically plausible adaptive rider controller turned out to be just as decisive for realistic suspension behavior as the linkage itself.</p>
             <div class="project-metrics-bar">
                 <div class="metric">
                     <span class="metric-value">3-DOF</span>
@@ -269,7 +269,7 @@
 
                 <div class="figure">
                     <img src="../../assets/images/mtb/fig_mrac_bode_and_step.png" alt="Left: Human-bandwidth 1.0 Hz sensory filter Bode plot vs 4.5 Hz unfiltered controller; Right: Multi-hit drop pitch tracking and online Lyapunov theta_Kp adaptation">
-                    <p class="figure-caption"><strong>Control System Frequency &amp; Time Response:</strong> Left: Bode magnitude showing exact -10.0 dB attenuation at 3.0 Hz (90 RPM pedal cadence) so the rider cannot artificially absorb pedal bob. Right: Exact integration of <code>rider.mracLaw</code> across two consecutive drops showing passive nose-dive vs. MRAC tracking and online gain adaptation.</p>
+                    <p class="figure-caption"><strong>Control System Frequency &amp; Time Response:</strong> Left: Bode magnitude showing exact -10.0 dB attenuation at 3.0 Hz (two power strokes per turn at 90 RPM) so the rider cannot artificially absorb pedal bob. Right: Exact integration of <code>rider.mracLaw</code> across two consecutive drops showing passive nose-dive vs. MRAC tracking and online gain adaptation.</p>
                 </div>
 
                 <div class="figure">
